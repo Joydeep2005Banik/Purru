@@ -1,0 +1,21 @@
+[package]
+name = "purru-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "purru"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+env_logger = "0.11"
+log = "0.4"
+purru-core = { path = "../purru-core" }
+purru-platform = { path = "../purru-platform" }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+rustix = { version = "0.38", features = ["process", "event", "time"] }
+zbus = "5"
+

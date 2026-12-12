@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Purru
+GenericName=Desktop Pet
+Comment=Cozy lightweight 2D pixel-art desktop pet
+Exec=purru
+Icon=purru
+Terminal=false
+Categories=Utility;Amusement;
+Keywords=pet;cat;companion;pixel;
+StartupNotify=false
+

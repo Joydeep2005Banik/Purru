@@ -1,0 +1,12 @@
+[package]
+name = "purru-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fastrand = "2"
+png = "0.17"
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+

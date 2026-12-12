@@ -1,0 +1,100 @@
+[meta]
+id = "orange_tabby"
+display_name = "Mochi (Orange Tabby)"
+atlas = "atlas.png"
+cell_width = 128
+cell_height = 112
+baseline_from_bottom = 0
+default_facing = "right"
+start_state = "sit"
+
+[behavior]
+decision_interval_sec = [3.5, 9.0]
+edge_padding_px = 16
+zoomie_cooldown_sec = 45.0
+
+[states.idle]
+row = 0
+frames = 4
+frame_ms = 260
+loop_mode = "ping_pong"
+speed_px_s = 0.0
+min_duration_sec = 2.5
+max_duration_sec = 7.0
+weight = 22
+transitions = ["walk", "run", "sit", "jump", "bat", "stretch"]
+
+[states.walk]
+row = 1
+frames = 4
+frame_ms = 145
+loop_mode = "loop"
+speed_px_s = 72.0
+min_duration_sec = 3.0
+max_duration_sec = 10.0
+weight = 14
+transitions = ["idle", "run", "jump"]
+
+[states.run]
+row = 2
+frames = 4
+frame_ms = 90
+loop_mode = "loop"
+speed_px_s = 220.0
+min_duration_sec = 1.5
+max_duration_sec = 4.0
+weight = 4
+transitions = ["walk", "idle", "jump"]
+
+[states.sit]
+row = 3
+frames = 4
+frame_ms = 220
+loop_mode = "ping_pong"
+speed_px_s = 0.0
+min_duration_sec = 4.0
+max_duration_sec = 12.0
+weight = 26
+transitions = ["idle", "sleep", "bat", "stretch"]
+
+[states.sleep]
+row = 4
+frames = 4
+frame_ms = 520
+loop_mode = "loop"
+speed_px_s = 0.0
+min_duration_sec = 14.0
+max_duration_sec = 45.0
+weight = 38
+transitions = ["sit"]
+
+[states.jump]
+row = 5
+frames = 4
+frame_ms = 120
+loop_mode = "once"
+next_after_once = "idle"
+speed_px_s = 95.0
+weight = 4
+transitions = ["idle", "walk"]
+
+[states.bat]
+row = 6
+frames = 4
+frame_ms = 160
+loop_mode = "loop"
+speed_px_s = 0.0
+min_duration_sec = 2.0
+max_duration_sec = 5.0
+weight = 8
+transitions = ["sit", "idle"]
+
+[states.stretch]
+row = 7
+frames = 4
+frame_ms = 240
+loop_mode = "once"
+next_after_once = "idle"
+speed_px_s = 0.0
+weight = 10
+transitions = ["idle", "sit"]
