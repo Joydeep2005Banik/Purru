@@ -1,0 +1,56 @@
+name: Feature Request or Enhancement
+description: Propose a new cat character, behavior, tray control, or enhancement for Purru
+title: "[Enhancement]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Enhancement Category
+      description: Choose the area of Purru that best matches your idea.
+      options:
+        - New Cat Character / Coat
+        - New Cat Behavior / Animation
+        - System Control Tray
+        - Taskbar / Overlay Interaction
+        - Cross-Platform Packaging (Windows / macOS)
+        - Other Enhancement
+    validations:
+      required: true
+
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Problem or Motivation
+      description: What limitation, workflow friction, or missing personality trait does this solve?
+      placeholder: e.g., Purru currently covers pinned taskbar icons while sleeping, and I'd love a way to move it to an empty corner.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: Proposed Behavior / Expected Experience
+      description: Describe in detail how the feature, coat personality, or interaction should look and behave on the desktop.
+      placeholder: Describe the desired behavior, controls, or pet.toml transitions...
+    validations:
+      required: true
+
+  - type: textarea
+    id: references
+    attributes:
+      label: Reference Art, Mockups, or Examples
+      description: Optional screenshots, sprite sheet ideas, audio references, or links to similar behavior.
+      placeholder: Drag and drop mockups/reference art or paste links here...
+    validations:
+      required: false
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional Notes for Maintainer
+      description: Optional implementation thoughts, performance considerations, or extra context.
+      placeholder: Any additional notes...
+    validations:
+      required: false
+

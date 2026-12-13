@@ -1,0 +1,9 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation & Installation Guide
+    url: https://github.com/Joydeep2005Banik/Purru/blob/main/README.md
+    about: Check installation steps, CLI options, and tray controls before opening an issue.
+  - name: Feature Roadmap
+    url: https://github.com/Joydeep2005Banik/Purru/blob/main/ROADMAP.md
+    about: Review planned milestones (multi-cat roster, audio cues, taskbar repositioning, Windows/macOS) to avoid duplicate requests.
+

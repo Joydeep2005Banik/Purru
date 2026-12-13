@@ -1,0 +1,50 @@
+name: Setup Help or Question
+description: Ask a question about installing, running, or configuring Purru
+title: "[Question]: "
+labels: ["question"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Your Question
+      description: Clearly describe what you need help with (installing, configuring CLI flags, adding custom coats, etc.).
+      placeholder: e.g., How do I load a custom coat directory with --pet-dir or start Purru at login?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install-method
+    attributes:
+      label: How Did You Download / Install Purru?
+      description: Select the package or installation method you are using.
+      options:
+        - GitHub Releases — Fedora .rpm (purru-x86_64.rpm)
+        - GitHub Releases — Portable AppImage (Purru-x86_64.AppImage)
+        - Terminal installer (install.sh / purru-linux-x86_64.tar.gz)
+        - Built from source (cargo build / cargo run)
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment Details
+      description: Share your OS/Distro, Desktop Environment, Display Server (Wayland or X11), and Purru version.
+      value: |
+        - OS & Distro:
+        - Desktop Environment:
+        - Display Server: (Wayland or X11)
+        - Purru Version: (e.g., v0.1.0)
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional Notes
+      description: Optional terminal logs, `pet.toml` snippets, or extra context.
+      placeholder: Any extra details...
+    validations:
+      required: false
+

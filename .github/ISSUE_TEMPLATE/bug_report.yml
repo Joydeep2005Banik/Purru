@@ -1,0 +1,89 @@
+name: Bug Report
+description: Report a crash, animation glitch, packaging issue, or overlay bug in Purru
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: Bug Summary
+      description: Provide a clear, concise summary of what went wrong.
+      placeholder: e.g., Purru floats above the bottom edge or fails to open a tray submenu on GNOME Wayland.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: List the exact numbered steps required to reproduce the bug reliably.
+      value: |
+        1. Launch Purru with '...'
+        2. Trigger or observe '...'
+        3. See error / unexpected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: Describe what you expected to happen instead.
+      placeholder: e.g., Purru remains anchored along the bottom edge and clicks pass straight through.
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Behavior
+      description: Describe what actually happened (crashes, visual glitches, baseline misalignment, tray failure, etc.).
+      placeholder: e.g., The sprite clips at the bottom or clicking Size reopens the root tray menu.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install-method
+    attributes:
+      label: How Did You Download / Install Purru?
+      description: Select the exact package or installation method you used.
+      options:
+        - GitHub Releases — Fedora .rpm (purru-x86_64.rpm)
+        - GitHub Releases — Portable AppImage (Purru-x86_64.AppImage)
+        - Terminal installer (install.sh / purru-linux-x86_64.tar.gz)
+        - Built from source (cargo build / cargo run)
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment Details
+      description: Include your OS & distro version, Desktop Environment, Display Server (`echo $XDG_SESSION_TYPE`), and Purru version (`purru --version`).
+      value: |
+        - OS & Distro: Fedora 45
+        - Desktop Environment: (e.g., KDE Plasma 6, GNOME, Sway, Hyprland)
+        - Display Server: (Wayland or X11)
+        - Purru Version: (e.g., v0.1.0)
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence — Screenshot, Screen Recording, or Logs
+      description: Drag and drop a screenshot or short screen recording here, and/or paste terminal logs (e.g., from `RUST_LOG=debug purru`).
+      placeholder: Paste terminal output or drag-and-drop an image/video here...
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional Notes for Maintainer
+      description: Optional extra context, CLI flags used (`--anchor`, `--scale`, `--pet`), or workarounds you tried.
+      placeholder: Any additional details...
+    validations:
+      required: false
+
