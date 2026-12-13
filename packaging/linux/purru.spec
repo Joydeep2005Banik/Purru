@@ -1,11 +1,12 @@
 %global debug_package %{nil}
+%{!?pkg_version: %define pkg_version 0.1.0}
 
 Name:           purru
-Version:        0.1.0
-Release:        1%{?dist}
+Version:        %{pkg_version}
+Release:        1
 Summary:        Cozy, ultra-lightweight 2D pixel-art desktop pet
 License:        MIT
-URL:            https://github.com/Joydeep/Purru
+URL:            https://github.com/Joydeep2005Banik/Purru
 
 Requires:       wayland-libs-client
 

@@ -1,0 +1,93 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Install desktop-file-utils
+        run: sudo apt-get update && sudo apt-get install -y desktop-file-utils
+      - name: Validate desktop entry
+        run: desktop-file-validate packaging/linux/purru.desktop
+      - name: Run workspace tests
+        run: cargo test --workspace
+
+  build-linux-portable:
+    needs: test
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Download appimagetool and runtime
+        run: |
+          curl -fsSL https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage -o /tmp/appimagetool
+          chmod +x /tmp/appimagetool
+          curl -fsSL https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-x86_64 -o /tmp/runtime-x86_64
+
+      - name: Build AppImage and portable tarball
+        run: |
+          cargo xtask build-appimage
+          cargo xtask build-tarball
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-portable
+          path: |
+            dist/Purru-x86_64.AppImage
+            dist/purru-linux-x86_64.tar.gz
+
+  build-fedora-rpm:
+    needs: test
+    runs-on: ubuntu-22.04
+    container:
+      image: fedora:latest
+    steps:
+      - name: Install Fedora build dependencies
+        run: dnf install -y --setopt=install_weak_deps=False git rust cargo rpm-build
+
+      - uses: actions/checkout@v4
+
+      - name: Build Fedora RPM
+        run: cargo xtask build-rpm
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fedora-rpm
+          path: dist/*.rpm
+
+  publish-release:
+    needs: [build-linux-portable, build-fedora-rpm]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Generate SHA256SUMS.txt
+        working-directory: release-assets
+        run: |
+          chmod +x Purru-x86_64.AppImage
+          sha256sum Purru-x86_64.AppImage purru-linux-x86_64.tar.gz *.rpm > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: release-assets/*
+

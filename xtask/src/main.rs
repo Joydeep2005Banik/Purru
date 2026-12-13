@@ -28,6 +28,8 @@ enum Command {
     BuildRpm,
     /// Build release binary and assemble AppDir under dist/Purru.AppDir (and AppImage if appimagetool exists)
     BuildAppimage,
+    /// Build release binary and portable tarball under dist/purru-linux-x86_64.tar.gz
+    BuildTarball,
 }
 
 fn workspace_root() -> PathBuf {
@@ -57,6 +59,10 @@ fn build_release_binary(root: &Path) -> Result<PathBuf, String> {
 fn build_rpm(root: &Path) -> Result<(), String> {
     let bin = build_release_binary(root)?;
     let topdir = root.join("target/rpmbuild");
+    let arch_dir = topdir.join("RPMS/x86_64");
+    if arch_dir.exists() {
+        let _ = fs::remove_dir_all(&arch_dir);
+    }
     for sub in ["BUILD", "RPMS", "SOURCES", "SPECS", "SRPMS"] {
         fs::create_dir_all(topdir.join(sub)).map_err(|e| format!("mkdir {sub}: {e}"))?;
     }
@@ -81,6 +87,7 @@ fn build_rpm(root: &Path) -> Result<(), String> {
     fs::copy(root.join("packaging/linux/purru.spec"), &spec_dst)
         .map_err(|e| format!("copy spec: {e}"))?;
 
+    let version = env!("CARGO_PKG_VERSION");
     let status = ProcCommand::new("rpmbuild")
         .env("TMPDIR", "/tmp")
         .args([
@@ -89,6 +96,8 @@ fn build_rpm(root: &Path) -> Result<(), String> {
             &format!("_topdir {}", topdir.display()),
             "--define",
             "_tmppath /tmp",
+            "--define",
+            &format!("pkg_version {version}"),
             &spec_dst.to_string_lossy(),
         ])
         .status()
@@ -100,14 +109,16 @@ fn build_rpm(root: &Path) -> Result<(), String> {
     let dist = root.join("dist");
     fs::create_dir_all(&dist).map_err(|e| format!("mkdir dist: {e}"))?;
 
-    let arch_dir = topdir.join("RPMS/x86_64");
     for entry in fs::read_dir(&arch_dir).map_err(|e| format!("read RPMS: {e}"))? {
         let entry = entry.map_err(|e| e.to_string())?;
         let p = entry.path();
         if p.extension().and_then(|s| s.to_str()) == Some("rpm") {
-            let dst = dist.join(p.file_name().unwrap());
-            fs::copy(&p, &dst).map_err(|e| format!("copy rpm to dist: {e}"))?;
-            println!("Built RPM -> {}", dst.display());
+            let versioned_dst = dist.join(p.file_name().unwrap());
+            fs::copy(&p, &versioned_dst).map_err(|e| format!("copy rpm to dist: {e}"))?;
+            let stable_dst = dist.join("purru-x86_64.rpm");
+            fs::copy(&p, &stable_dst).map_err(|e| format!("copy stable rpm: {e}"))?;
+            println!("Built RPM -> {}", versioned_dst.display());
+            println!("Built stable RPM -> {}", stable_dst.display());
         }
     }
     Ok(())
@@ -202,6 +213,48 @@ fn build_appimage(root: &Path) -> Result<(), String> {
     Ok(())
 }
 
+fn build_tarball(root: &Path) -> Result<(), String> {
+    let bin = build_release_binary(root)?;
+    let dist = root.join("dist");
+    let stage = dist.join("purru-linux-x86_64");
+    if stage.exists() {
+        fs::remove_dir_all(&stage).map_err(|e| format!("clean tarball stage: {e}"))?;
+    }
+    fs::create_dir_all(stage.join("icons")).map_err(|e| e.to_string())?;
+
+    let dst_bin = stage.join("purru");
+    fs::copy(&bin, &dst_bin).map_err(|e| format!("copy bin: {e}"))?;
+    fs::set_permissions(&dst_bin, fs::Permissions::from_mode(0o755))
+        .map_err(|e| e.to_string())?;
+
+    fs::copy(
+        root.join("packaging/linux/purru.desktop"),
+        stage.join("purru.desktop"),
+    )
+    .map_err(|e| e.to_string())?;
+    for sz in [64, 128, 256] {
+        let name = format!("purru_{sz}.png");
+        fs::copy(
+            root.join("packaging/linux/icons").join(&name),
+            stage.join("icons").join(&name),
+        )
+        .map_err(|e| e.to_string())?;
+    }
+
+    let tar_path = dist.join("purru-linux-x86_64.tar.gz");
+    let status = ProcCommand::new("tar")
+        .current_dir(&dist)
+        .args(["-czf", "purru-linux-x86_64.tar.gz", "purru-linux-x86_64"])
+        .status()
+        .map_err(|e| format!("run tar: {e}"))?;
+    if !status.success() {
+        return Err("tar failed".into());
+    }
+    let _ = fs::remove_dir_all(&stage);
+    println!("Built tarball -> {}", tar_path.display());
+    Ok(())
+}
+
 fn main() {
     let cli = Cli::parse();
     let root = workspace_root();
@@ -220,6 +273,7 @@ fn main() {
         }),
         Command::BuildRpm => build_rpm(&root),
         Command::BuildAppimage => build_appimage(&root),
+        Command::BuildTarball => build_tarball(&root),
     };
 
     if let Err(err) = res {
