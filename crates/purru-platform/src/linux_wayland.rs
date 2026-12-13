@@ -1,4 +1,4 @@
-use crate::{AnchorMode, OverlayBackend, OverlayConfig, OverlayEvent};
+use crate::{AnchorMode, OverlayBackend, OverlayConfig, OverlayEvent, WakeupSignal};
 use rustix::event::{poll, PollFd, PollFlags};
 use smithay_client_toolkit::{
     compositor::{CompositorHandler, CompositorState, Region},
@@ -202,6 +202,7 @@ pub struct WaylandLayerOverlay {
     logical_w: u32,
     logical_h: u32,
     last_x: i32,
+    wakeup: Option<WakeupSignal>,
 }
 
 impl WaylandLayerOverlay {
@@ -278,6 +279,7 @@ impl WaylandLayerOverlay {
             logical_w: cfg.logical_width,
             logical_h: cfg.logical_height,
             last_x: 0,
+            wakeup: cfg.wakeup.clone(),
         })
     }
 }
@@ -303,6 +305,7 @@ impl OverlayBackend for WaylandLayerOverlay {
         self.logical_h = logical_h;
         self.state.layer.set_size(logical_w, logical_h);
         self.state.layer.commit();
+        let _ = self.event_queue.roundtrip(&mut self.state);
         Ok(())
     }
 
@@ -355,15 +358,37 @@ impl OverlayBackend for WaylandLayerOverlay {
 
         let _ = self.conn.flush();
         if let Some(guard) = self.event_queue.prepare_read() {
-            let conn_fd = guard.connection_fd();
-            let mut fds = [PollFd::new(&conn_fd, PollFlags::IN)];
-            let res = poll(&mut fds, timeout_ms.max(0));
-            match res {
-                Ok(n) if n > 0 => {
-                    let _ = guard.read();
+            let (wayland_ready, wake_ready) = {
+                let conn_fd = guard.connection_fd();
+                if let Some(ref wakeup) = self.wakeup {
+                    let wake_fd = wakeup.as_fd();
+                    let mut fds = [
+                        PollFd::new(&conn_fd, PollFlags::IN),
+                        PollFd::new(&wake_fd, PollFlags::IN),
+                    ];
+                    match poll(&mut fds, timeout_ms.max(0)) {
+                        Ok(n) if n > 0 => (
+                            fds[0].revents().contains(PollFlags::IN),
+                            fds[1].revents().contains(PollFlags::IN),
+                        ),
+                        _ => (false, false),
+                    }
+                } else {
+                    let mut fds = [PollFd::new(&conn_fd, PollFlags::IN)];
+                    match poll(&mut fds, timeout_ms.max(0)) {
+                        Ok(n) if n > 0 => (fds[0].revents().contains(PollFlags::IN), false),
+                        _ => (false, false),
+                    }
                 }
-                _ => {
-                    drop(guard);
+            };
+            if wayland_ready {
+                let _ = guard.read();
+            } else {
+                drop(guard);
+            }
+            if wake_ready {
+                if let Some(ref wakeup) = self.wakeup {
+                    wakeup.drain();
                 }
             }
             self.event_queue

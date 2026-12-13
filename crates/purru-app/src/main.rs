@@ -5,7 +5,7 @@ mod tray;
 use assets::CoatRegistry;
 use clap::{Parser, ValueEnum};
 use purru_core::PetEngine;
-use purru_platform::{create_overlay, AnchorMode, OverlayConfig, OverlayEvent};
+use purru_platform::{create_overlay, AnchorMode, OverlayConfig, OverlayEvent, WakeupSignal};
 use std::path::PathBuf;
 use std::process;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -139,11 +139,16 @@ fn main() {
     let init_w = ((manifest.meta.cell_width as f32) * scale).round().max(16.0) as u32;
     let init_h = ((manifest.meta.cell_height as f32) * scale).round().max(16.0) as u32;
 
+    #[cfg(target_os = "linux")]
+    let wakeup = WakeupSignal::new().ok();
+
     let mut overlay = match create_overlay(OverlayConfig {
         anchor_mode: cli.anchor.into(),
         logical_width: init_w,
         logical_height: init_h,
         namespace: "purru".to_string(),
+        #[cfg(target_os = "linux")]
+        wakeup: wakeup.clone(),
     }) {
         Ok(o) => o,
         Err(err) => {
@@ -174,14 +179,17 @@ fn main() {
     #[cfg(target_os = "linux")]
     let tray_handle = if cli.no_tray {
         None
+    } else if let Some(wake) = wakeup {
+        tray::spawn_tray(registry.list(), cli.pet.clone(), scale, tray_tx, wake)
     } else {
-        tray::spawn_tray(registry.list(), cli.pet.clone(), scale, tray_tx)
+        None
     };
 
     let mut cur_scale = scale;
     let mut pixel_buf: Vec<u8> = Vec::new();
     let mut last_tick = Instant::now();
     let mut first_present = true;
+    let mut last_tray_sleeping = engine.is_sleeping();
 
     log::info!(
         "Purru started on {} (screen_width={}, scale_factor={})",
@@ -194,11 +202,11 @@ fn main() {
         while let Ok(cmd) = tray_rx.try_recv() {
             match cmd {
                 tray::TrayCommand::ToggleSleep => {
-                    let next = !engine.is_paused_sleep();
-                    engine.set_paused_sleep(next);
+                    let sleeping = engine.toggle_sleep_or_wake();
+                    last_tray_sleeping = sleeping;
                     #[cfg(target_os = "linux")]
                     if let Some(ref th) = tray_handle {
-                        th.set_paused_sleep(next);
+                        th.set_sleeping(sleeping);
                     }
                 }
                 tray::TrayCommand::SetScale(new_scale) => {
@@ -229,6 +237,14 @@ fn main() {
         last_tick = now;
 
         let out = engine.tick(dt);
+        let sleeping_now = engine.is_sleeping();
+        if sleeping_now != last_tray_sleeping {
+            last_tray_sleeping = sleeping_now;
+            #[cfg(target_os = "linux")]
+            if let Some(ref th) = tray_handle {
+                th.set_sleeping(sleeping_now);
+            }
+        }
         if out.position_changed || first_present {
             overlay.set_x(out.x_px);
         }

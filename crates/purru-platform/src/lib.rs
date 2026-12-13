@@ -3,6 +3,41 @@ mod linux_wayland;
 #[cfg(target_os = "linux")]
 mod linux_x11;
 
+#[cfg(target_os = "linux")]
+use std::os::fd::{AsFd, BorrowedFd, OwnedFd};
+#[cfg(target_os = "linux")]
+use std::sync::Arc;
+
+#[cfg(target_os = "linux")]
+#[derive(Clone)]
+pub struct WakeupSignal {
+    fd: Arc<OwnedFd>,
+}
+
+#[cfg(target_os = "linux")]
+impl WakeupSignal {
+    pub fn new() -> Result<Self, String> {
+        use rustix::event::{eventfd, EventfdFlags};
+        let fd = eventfd(0, EventfdFlags::NONBLOCK | EventfdFlags::CLOEXEC)
+            .map_err(|e| format!("eventfd: {e}"))?;
+        Ok(Self { fd: Arc::new(fd) })
+    }
+
+    pub fn notify(&self) {
+        let bytes = 1u64.to_ne_bytes();
+        let _ = rustix::io::write(&*self.fd, &bytes);
+    }
+
+    pub fn drain(&self) {
+        let mut buf = [0u8; 8];
+        while rustix::io::read(&*self.fd, &mut buf).is_ok() {}
+    }
+
+    pub fn as_fd(&self) -> BorrowedFd<'_> {
+        self.fd.as_fd()
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum AnchorMode {
     /// Absolute bottom edge of the primary monitor, overlapping panels/taskbars.
@@ -11,12 +46,14 @@ pub enum AnchorMode {
     Workarea,
 }
 
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub struct OverlayConfig {
     pub anchor_mode: AnchorMode,
     pub logical_width: u32,
     pub logical_height: u32,
     pub namespace: String,
+    #[cfg(target_os = "linux")]
+    pub wakeup: Option<WakeupSignal>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]

@@ -157,14 +157,28 @@ impl PetEngine {
         self.paused_sleep
     }
 
+    pub fn is_sleeping(&self) -> bool {
+        self.paused_sleep
+            || (self.fsm.current() == "sleep" && !self.fsm.has_pending_transition())
+    }
+
     pub fn set_paused_sleep(&mut self, paused: bool) {
         self.paused_sleep = paused;
         if paused {
-            self.fsm.request_target(&self.manifest, "sleep");
+            self.fsm.request_urgent_target(&self.manifest, "sleep");
         } else {
-            self.fsm.request_target(&self.manifest, "sit");
+            self.fsm.request_urgent_target(&self.manifest, "idle");
         }
         self.force_redraw = true;
+    }
+
+    pub fn toggle_sleep_or_wake(&mut self) -> bool {
+        if self.is_sleeping() {
+            self.set_paused_sleep(false);
+        } else {
+            self.set_paused_sleep(true);
+        }
+        self.is_sleeping()
     }
 
     pub fn set_scale(&mut self, scale: f32) {
@@ -245,7 +259,10 @@ impl PetEngine {
             self.animator.advance(dt, cfg.frames, cfg.frame_ms, cfg.loop_mode);
 
         let mut state_changed = false;
-        if self.fsm.advance_if_ready(&self.manifest, cycle_boundary) {
+        if self
+            .fsm
+            .advance_if_ready(&self.manifest, cycle_boundary, frame_changed)
+        {
             self.animator.reset();
             state_changed = true;
             // Re-evaluate gentle random turn when transitioning into walk/run.

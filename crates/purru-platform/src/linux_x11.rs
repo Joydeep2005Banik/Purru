@@ -1,4 +1,5 @@
-use crate::{AnchorMode, OverlayBackend, OverlayConfig, OverlayEvent};
+use crate::{AnchorMode, OverlayBackend, OverlayConfig, OverlayEvent, WakeupSignal};
+use rustix::event::{poll, PollFd, PollFlags};
 use std::thread;
 use std::time::Duration;
 use x11rb::connection::Connection;
@@ -22,6 +23,7 @@ pub struct X11Overlay {
     height: u32,
     last_x: i32,
     last_y: i32,
+    wakeup: Option<WakeupSignal>,
 }
 
 impl X11Overlay {
@@ -113,6 +115,7 @@ impl X11Overlay {
             height: cfg.logical_height,
             last_x: 0,
             last_y: y,
+            wakeup: cfg.wakeup.clone(),
         })
     }
 
@@ -189,7 +192,17 @@ impl OverlayBackend for X11Overlay {
     fn poll_events(&mut self, timeout_ms: i32) -> Result<Vec<OverlayEvent>, String> {
         while let Ok(Some(_ev)) = self.conn.poll_for_event() {}
         if timeout_ms > 0 {
-            thread::sleep(Duration::from_millis(timeout_ms.min(50) as u64));
+            if let Some(ref w) = self.wakeup {
+                let fd = w.as_fd();
+                let mut fds = [PollFd::new(&fd, PollFlags::IN)];
+                if let Ok(n) = poll(&mut fds, timeout_ms.min(50)) {
+                    if n > 0 {
+                        w.drain();
+                    }
+                }
+            } else {
+                thread::sleep(Duration::from_millis(timeout_ms.min(50) as u64));
+            }
         }
         Ok(Vec::new())
     }

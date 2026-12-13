@@ -170,3 +170,44 @@ fn facing_helper_flips_symmetrically() {
     assert_eq!(Facing::Left.flipped(), Facing::Right);
 }
 
+#[test]
+fn toggle_sleep_and_wake_transitions_promptly_through_valid_states() {
+    let (manifest, atlas) = load_orange_tabby();
+    let mut engine = PetEngine::new(manifest, atlas, 1920, 1.0, 99).unwrap();
+    assert!(engine.request_state("walk"));
+    for _ in 0..80 {
+        if engine.tick(0.1).state == "walk" {
+            break;
+        }
+    }
+    assert_eq!(engine.current_state(), "walk");
+
+    // User triggers Nap (Sleep): must route walk -> idle -> sit -> sleep within ~1.5s
+    assert!(engine.toggle_sleep_or_wake());
+    let mut visited = vec![engine.current_state().to_string()];
+    for _ in 0..25 {
+        let out = engine.tick(0.1);
+        if visited.last().map(String::as_str) != Some(out.state.as_str()) {
+            visited.push(out.state);
+        }
+        if engine.current_state() == "sleep" {
+            break;
+        }
+    }
+    assert_eq!(visited, vec!["walk", "idle", "sit", "sleep"]);
+
+    // User immediately triggers Wake Up: must not wait 14s sleep min_duration_sec
+    assert!(!engine.toggle_sleep_or_wake());
+    let mut wake_visited = vec![engine.current_state().to_string()];
+    for _ in 0..25 {
+        let out = engine.tick(0.1);
+        if wake_visited.last().map(String::as_str) != Some(out.state.as_str()) {
+            wake_visited.push(out.state);
+        }
+        if engine.current_state() == "idle" {
+            break;
+        }
+    }
+    assert_eq!(wake_visited, vec!["sleep", "sit", "idle"]);
+}
+

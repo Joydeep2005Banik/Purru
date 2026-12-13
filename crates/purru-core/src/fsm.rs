@@ -50,6 +50,7 @@ pub struct StateMachine {
     elapsed_in_state_sec: f64,
     last_completed_state: Option<String>,
     zoomie_cooldown_sec: f64,
+    urgent: bool,
 }
 
 impl StateMachine {
@@ -60,6 +61,7 @@ impl StateMachine {
             elapsed_in_state_sec: 0.0,
             last_completed_state: None,
             zoomie_cooldown_sec: 0.0,
+            urgent: false,
         }
     }
 
@@ -94,19 +96,36 @@ impl StateMachine {
     pub fn request_target(&mut self, manifest: &PetManifest, target: &str) -> bool {
         if target == self.current {
             self.queue.clear();
+            self.urgent = false;
             return true;
         }
         if let Some(path) = shortest_transition_path(manifest, &self.current, target) {
             self.queue = path.into();
+            self.urgent = false;
             true
         } else {
             false
         }
     }
 
+    /// Queue a user-triggered smooth transition that skips `min_duration_sec` holds
+    /// while still stepping through every valid intermediate posture.
+    pub fn request_urgent_target(&mut self, manifest: &PetManifest, target: &str) -> bool {
+        let ok = self.request_target(manifest, target);
+        if ok && !self.queue.is_empty() {
+            self.urgent = true;
+        }
+        ok
+    }
+
     /// Advance one step along the transition queue when the current state's clip/cycle
     /// permits a clean boundary transition. Returns `true` if state changed.
-    pub fn advance_if_ready(&mut self, manifest: &PetManifest, clip_boundary_reached: bool) -> bool {
+    pub fn advance_if_ready(
+        &mut self,
+        manifest: &PetManifest,
+        clip_boundary_reached: bool,
+        frame_changed: bool,
+    ) -> bool {
         let Some(cfg) = manifest.states.get(&self.current) else {
             return false;
         };
@@ -120,17 +139,28 @@ impl StateMachine {
                 .queue
                 .pop_front()
                 .or_else(|| cfg.next_after_once.clone());
+            if self.queue.is_empty() {
+                self.urgent = false;
+            }
             if let Some(next_state) = next {
                 return self.enter_state(manifest, next_state);
             }
             return false;
         }
 
-        // Non-once states wait for both min_duration_sec and a clean cycle boundary (when queued).
+        // Non-once states wait for min_duration_sec + cycle boundary unless urgent.
         if let Some(next_state) = self.queue.front() {
-            if self.elapsed_in_state_sec >= cfg.min_duration_sec && clip_boundary_reached {
+            let ready = if self.urgent {
+                frame_changed || clip_boundary_reached
+            } else {
+                self.elapsed_in_state_sec >= cfg.min_duration_sec && clip_boundary_reached
+            };
+            if ready {
                 let next_state = next_state.clone();
                 self.queue.pop_front();
+                if self.queue.is_empty() {
+                    self.urgent = false;
+                }
                 return self.enter_state(manifest, next_state);
             }
         }
