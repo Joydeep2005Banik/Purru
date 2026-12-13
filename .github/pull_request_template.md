@@ -36,3 +36,4 @@ Fixes #
 - [ ] New or updated `[states.*]` entries in `assets/pets/<coat>/pet.toml` define smooth `transitions` without abrupt pose cuts, and `once` clips finish cleanly.
 - [ ] Manifest, documentation, or changelog files (`pet.toml`, `README.md`, `CHANGELOG.md`) are updated as needed.
 - [ ] Overlay behavior remains click-through (input passthrough), stays lightweight on CPU/RAM, and does not steal keyboard focus.
+
