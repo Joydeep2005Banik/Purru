@@ -1,99 +1,143 @@
+<div align="center">
+
+<img src="packaging/linux/icons/purru_256.png" alt="Purru Logo" width="110" />
+
 # Purru
 
-**Purru** is an ultra-lightweight, open-source 2D pixel-art desktop pet written in Rust that lives quietly along the bottom edge of your screen as a cozy companion while you work—built in memory of a beloved ginger-and-white cat.
+*A cozy desktop cat*
+
+A lightweight 2D pixel-art companion that walks, naps, and plays along the bottom edge of your screen while you work—built in memory of a beloved ginger-and-white cat.
+
+[![Latest Release](https://img.shields.io/badge/release-v0.1.0-orange?style=flat-square)](https://github.com/Joydeep2005Banik/Purru/releases/tag/v0.1.0)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+[![Platforms](https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%26%20macOS%20planned-lightgrey?style=flat-square)](#download--releases)
+
+[Download](#download--releases) • [What's New](#whats-new-in-v010) • [Screenshots](#screenshots) • [How It Works](#how-it-works) • [Build from Source](#build-from-source) • [Roadmap](#roadmap)
+
+<!-- Drop your demo GIF or hero screenshot at docs/images/hero-preview.png -->
+<img src="docs/images/hero-preview.png" alt="Purru desktop preview" width="760" />
+
+</div>
 
 ---
 
-## Current Features (`v0.1.0` — Linux / Fedora)
+## What It Does
 
-- **Strict Bottom-Edge Grounding & Click-Through Overlay:**
-  - Anchors flush to the bottom edge of your primary monitor (`--anchor screen-bottom`, default) or the top edge of your taskbar/panel (`--anchor workarea`).
-  - Uses native Wayland (`zwlr_layer_shell_v1` with an empty `wl_region` input mask) and an X11 fallback (`x11rb` + `XFixes` empty input region) so mouse clicks, drags, and typing pass straight through to windows underneath.
-- **Smooth Animations & Natural Cat Behavior:**
-  - Delta-time (`dt`) decoupled sprite animation and horizontal movement with crisp nearest-neighbor pixel scaling and automatic left/right mirroring.
-  - Breadth-first state-machine transition routing prevents abrupt cuts (e.g., `sleep` → `sit` → `idle` → `walk`), while `once` clips (`jump`, `stretch`) always complete cleanly back to the paw baseline.
-  - Weighted cat behavior engine across 8 built-in behaviors (`idle`, `walk`, `run`, `sit` & tail wag, `sleep`, `jump`, playful `bat`, and full-body arch & `stretch`) with anti-repetition decay and zoomie cooldowns.
-- **System Control Tray:**
-  - Registers a lightweight D-Bus `StatusNotifierItem` tray icon with instant main-loop wakeup and menu controls:
-    - **Nap (Sleep) / Wake Up** — smoothly curls up to nap or wakes back up
-    - **Size** — `Small (0.75x)`, `Default (1.0x)`, `Large (1.25x)`, `XL (1.5x)`
-    - **Coat** — select `Mochi (Orange Tabby)` or custom coats discovered on disk
-    - **Quit Purru** — exits cleanly
-- **Minimal Resource Footprint:**
-  - Pure-CPU 2D `wl_shm` / X11 surface blitting with adaptive sleep between idle frames—no Electron, WebView, or GPU driver allocation (~6.7 MB RSS and ~0.1% CPU measured on Fedora KDE Plasma Wayland).
+- **Bottom-Border Grounded:** Anchors flush along the bottom edge of your primary monitor (`--anchor screen-bottom`) or taskbar (`--anchor workarea`), keeping paws grounded with zero floating mid-screen.
+- **Click-Through Overlay:** Uses an empty Wayland `wl_region` (or X11 `XFixes` shape) input mask so clicks, drags, and typing pass straight through to apps underneath.
+- **Natural Cat Behavior:** Decoupled delta-time (`dt`) animations route smoothly across `idle`, `walk`, `run`, `sit`, `sleep`, `jump`, `bat`, and `stretch` using weighted personality probabilities.
+- **System Control Tray:** Adjust display size (`0.75x`–`1.5x`), toggle **Nap (Sleep) / Wake Up**, switch coats, or quit cleanly from the D-Bus system tray.
+- **Ultra-Lightweight Footprint:** Pure-CPU 2D `wl_shm` / X11 blitting with adaptive idle sleep—no Electron or GPU driver bloat (~6.7 MB RAM, ~0.1% CPU on Fedora KDE Plasma Wayland).
 
 ---
 
-## Installation & Usage (Fedora / Linux)
+## What's New in `v0.1.0`
 
-Download packages from the **[`v0.1.0` Release](https://github.com/Joydeep2005Banik/Purru/releases/tag/v0.1.0)** or browse all versions on the **[Releases](https://github.com/Joydeep2005Banik/Purru/releases)** page.
+**Purru `v0.1.0`** marks the initial Fedora & Linux release, shipping the embedded ginger-and-white cat (**Mochi**), `zwlr_layer_shell_v1` Wayland overlay + X11 fallback, 8-state smooth FSM transitions, D-Bus system tray controls, and standalone `.rpm`, `AppImage`, and `.tar.gz` packages.
 
-### Option 1: Fedora RPM (Recommended on Fedora)
-Install directly via `dnf` (installs `/usr/bin/purru`, desktop launcher entry, and icons):
-```bash
-sudo dnf install https://github.com/Joydeep2005Banik/Purru/releases/latest/download/purru-x86_64.rpm
-```
-*(Or download `purru-0.1.0-1.x86_64.rpm` from the `v0.1.0` release page and run `sudo dnf install ./purru-0.1.0-1.x86_64.rpm`.)*
-
-### Option 2: Portable AppImage (No Install Required)
-Download `Purru-x86_64.AppImage` from the [`v0.1.0` release](https://github.com/Joydeep2005Banik/Purru/releases/tag/v0.1.0), make it executable, and run:
-```bash
-chmod +x Purru-x86_64.AppImage
-./Purru-x86_64.AppImage
-```
-
-### Option 3: User-Local Terminal Installer (Any x86_64 Linux Distro)
-Installs `purru`, `purru.desktop`, and icons into `~/.local/bin` and `~/.local/share` from `purru-linux-x86_64.tar.gz` without `sudo`:
-```bash
-curl -fsSL https://raw.githubusercontent.com/Joydeep2005Banik/Purru/main/install.sh | sh
-```
-To uninstall:
-```bash
-curl -fsSL https://raw.githubusercontent.com/Joydeep2005Banik/Purru/main/install.sh | sh -s -- --uninstall
-```
-
-### Launching & CLI Options
-After installing via `.rpm` or `install.sh`, launch **Purru** from your desktop application launcher/search bar, or from the terminal:
-```bash
-purru
-```
-
-Supported CLI flags:
-- `purru --anchor screen-bottom|workarea` — bottom edge anchoring mode (default: `screen-bottom`)
-- `purru --scale <factor>` — display scale multiplier in `0.5..=4.0` (default: `1.0`)
-- `purru --pet <id>` — coat ID to load (default: `orange_tabby`)
-- `purru --pet-dir <path>` — extra directory to scan for custom coats
-- `purru --state <name>` — starting state (`idle`, `walk`, `run`, `sit`, `sleep`, `jump`, `bat`, `stretch`)
-- `purru --no-tray` — run without the system tray icon
-- `purru --quit` — cleanly stop a running Purru instance
+See **[CHANGELOG.md](CHANGELOG.md)** or visit the **[v0.1.0 GitHub Release](https://github.com/Joydeep2005Banik/Purru/releases/tag/v0.1.0)** for full release notes.
 
 ---
 
-## Developer Extensibility
+## Download & Releases
 
-Purru separates core behavior from assets using a data-driven manifest (`assets/pets/<coat_id>/pet.toml`) and pre-keyed sprite atlas (`assets/pets/<coat_id>/atlas.png`):
-- Drop a green-screen sprite sheet at `assets/raw/<coat_id>/sprite.png` and run `cargo xtask pack-sprite --pet <coat_id>` to chroma-key, baseline-align, and pack `atlas.png` + `pet.toml`.
-- Add new `[states.<name>]` rows and transition edges directly in `pet.toml` without touching the rendering or windowing crates.
-- At runtime, Purru also checks `./assets/pets`, `$XDG_DATA_HOME/purru/pets` (`~/.local/share/purru/pets`), and `--pet-dir`.
+**`v0.1.0`** is the **Latest & Stable** release on **[GitHub Releases](https://github.com/Joydeep2005Banik/Purru/releases/latest)**.
 
-See **[CONTRIBUTING.md](CONTRIBUTING.md)** for full build instructions, schema details, and contribution guidelines.
+| Platform | Package / Format | Download & Quick Install |
+| :--- | :--- | :--- |
+| **Linux (Fedora / RHEL)** | `.rpm` ([`purru-x86_64.rpm`](https://github.com/Joydeep2005Banik/Purru/releases/latest/download/purru-x86_64.rpm)) | `sudo dnf install https://github.com/Joydeep2005Banik/Purru/releases/latest/download/purru-x86_64.rpm` |
+| **Linux (Any Distro)** | Portable `AppImage` ([`Purru-x86_64.AppImage`](https://github.com/Joydeep2005Banik/Purru/releases/latest/download/Purru-x86_64.AppImage)) | `chmod +x Purru-x86_64.AppImage && ./Purru-x86_64.AppImage` |
+| **Linux (User-Local)** | Tarball + [`install.sh`](install.sh) ([`purru-linux-x86_64.tar.gz`](https://github.com/Joydeep2005Banik/Purru/releases/latest/download/purru-linux-x86_64.tar.gz)) | `curl -fsSL https://raw.githubusercontent.com/Joydeep2005Banik/Purru/main/install.sh \| sh` |
+| **Windows** | `.exe` / `.msi` | *Planned (see [ROADMAP.md](ROADMAP.md))* |
+| **macOS** | `.app` / `.dmg` | *Planned (see [ROADMAP.md](ROADMAP.md))* |
+
+---
+
+## Screenshots
+
+| Walking the Screen Border | Napping Above the Taskbar | System Control Tray |
+| :---: | :---: | :---: |
+| <!-- Replace with docs/images/screenshot-walk.png --><img src="docs/images/screenshot-walk.png" alt="Purru walking along bottom border" width="260" /> | <!-- Replace with docs/images/screenshot-sleep.png --><img src="docs/images/screenshot-sleep.png" alt="Purru napping at the bottom edge" width="260" /> | <!-- Replace with docs/images/screenshot-tray.png --><img src="docs/images/screenshot-tray.png" alt="Purru system tray controls" width="260" /> |
+
+---
+
+## How It Works
+
+1. **Launch:** Open **Purru** from your desktop app launcher or run `purru` in your terminal (`--anchor`, `--scale`, `--pet`, `--quit`).
+2. **Overlay:** Purru creates a frameless, transparent overlay anchored to the bottom monitor border with click-through passthrough enabled.
+3. **Control:** Use the **Purru** system tray icon anytime to toggle **Nap (Sleep) / Wake Up**, change **Size**, switch **Coat**, or **Quit Purru**.
+
+Read the full step-by-step usage and CLI reference in **[docs/GUIDE.md](docs/GUIDE.md)**.
+
+---
+
+## Build from Source
+
+Requires Rust (`rustc`/`cargo`) on Fedora (`sudo dnf install rust cargo` or `rustup`), with zero extra C `-dev` libraries needed:
+
+```bash
+git clone https://github.com/Joydeep2005Banik/Purru.git
+cd Purru
+cargo test --workspace
+cargo run --release -p purru-app
+```
+
+For deeper technical details, see **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** and **[docs/SYSTEM_DESIGN.md](docs/SYSTEM_DESIGN.md)**.
+
+---
+
+## Architecture & System Design
+
+```text
+  [assets/pets/<coat>/pet.toml + atlas.png]
+                     │
+                     ▼
+   purru-core (dt Animator, BFS FSM, Weighted Brain)
+                     │
+                     ▼  Premultiplied BGRA Buffer
+  purru-platform (Wayland wlr-layer-shell / X11 Fallback) ◄── purru-app (Loop + D-Bus Tray)
+```
+
+- **`purru-core` (`crates/purru-core/`):** OS-agnostic manifest loader, nearest-neighbor sprite blitter, BFS state router, and weighted cat behavior engine.
+- **`purru-platform` (`crates/purru-platform/`):** Wayland (`zwlr_layer_shell_v1` + `wl_shm`) and pure-Rust X11 (`x11rb` + `XFixes`) click-through overlay backends.
+- **`purru-app` (`crates/purru-app/`):** CLI entrypoint, adaptive frame-sleep loop, `eventfd` wakeup, and `zbus` D-Bus `StatusNotifierItem` tray.
+- **`xtask` (`xtask/`):** Build-time sprite sheet chroma-key packer (`pack-sprite`) and `.rpm` / `AppImage` / `.tar.gz` packagers.
+
+Deep-dive docs: **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** • **[docs/SYSTEM_DESIGN.md](docs/SYSTEM_DESIGN.md)**.
 
 ---
 
 ## Roadmap
 
-| Milestone | Summary | Status |
-| :--- | :--- | :--- |
-| Fedora / Linux `v0.1.0` | Wayland `wlr-layer-shell` + X11 fallback, 8-state FSM, D-Bus tray, RPM/AppImage/tarball | **Released** |
-| Multi-Cat Roster | Black, Pure White, Gray, and Pure Orange cats with coat-specific personality weights | Planned |
-| Subtle Audio Cues | Optional 1–3s low-frequency purrs & meows + Sound/Mute tray toggle | Planned |
-| Interactive Repositioning | Grab and drop Purru onto an empty taskbar spot so icons stay uncovered | Planned |
-| Windows & macOS | Native Win32 & AppKit overlay backends with `.exe`/`.msi` and `.app`/`.dmg` releases | Planned |
+- **`v0.1.0` (Released):** Core Fedora Linux release with default ginger-and-white cat, smooth state transitions, and tray controls.
+- **Multi-Cat Roster:** Black, pure white, gray, and pure orange cats with unique coat-based behavior personalities.
+- **Subtle Audio Cues:** Occasional 1–3s purrs and meows with a mute toggle in the system control tray.
+- **Interactive Taskbar Repositioning & Cross-Platform Builds:** Drag-and-drop Purru along the taskbar to uncover hidden icons, plus standalone Windows and macOS releases.
+
+View the full milestone plan in **[ROADMAP.md](ROADMAP.md)**.
 
 ---
 
-## Project Links
-- **[ROADMAP.md](ROADMAP.md)** — Detailed upcoming milestones
-- **[CHANGELOG.md](CHANGELOG.md)** — Release history
-- **[CONTRIBUTING.md](CONTRIBUTING.md)** — Local build, sprite packing, and PR guide
-- **[LICENSE](LICENSE)** — MIT License (`Copyright (c) 2026 Joydeep Banik`)
+## Contributing
+
+Contributions, sprite coats, bug reports, and ideas are always welcome! Before contributing, please check:
+
+- [How to Report a Bug](docs/REPORTING_BUGS.md) ([Bug Report Form](https://github.com/Joydeep2005Banik/Purru/issues/new?template=bug_report.yml))
+- [How to Request a Feature](docs/FEATURE_REQUESTS.md) ([Feature Request Form](https://github.com/Joydeep2005Banik/Purru/issues/new?template=feature_request.yml))
+- [Contributor Guidelines](CONTRIBUTING.md)
+- [Contributor Roadmap](ROADMAP.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+
+---
+
+## Privacy & Security
+
+- **Privacy:** Purru runs 100% locally with zero telemetry, zero analytics, zero network calls, and zero screen or keystroke capture—see **[PRIVACY.md](PRIVACY.md)**.
+- **Security:** Verify official release artifacts against `SHA256SUMS.txt` and report vulnerabilities privately—see **[SECURITY.md](SECURITY.md)**.
+
+---
+
+## License & Contact
+
+- **License:** Released under the [MIT License](LICENSE) (`Copyright (c) 2026 Joydeep Banik`).
+- **Contact:** [GitHub Issues](https://github.com/Joydeep2005Banik/Purru/issues) • [@Joydeep2005Banik](https://github.com/Joydeep2005Banik)
