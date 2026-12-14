@@ -14,9 +14,10 @@ A lightweight 2D pixel-art companion that walks, naps, and plays along the botto
 
 [Download](#download--releases) • [What's New](#whats-new-in-v010) • [Screenshots](#screenshots) • [How It Works](#how-it-works) • [Build from Source](#build-from-source) • [Roadmap](#roadmap)
 
-<!-- Drop your demo GIF or hero screenshot at docs/images/hero-preview.png -->
-<img src="docs/images/hero-preview.png" alt="Purru desktop preview" width="760" />
+</div>
 
+<div align="center">
+  <img src="docs/images/purru-demo.webp" alt="Purru walking, hopping, and resting along the bottom screen border" width="460" />
 </div>
 
 ---
