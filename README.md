@@ -62,6 +62,8 @@ A lightweight 2D pixel-art companion that walks, naps, and plays along the botto
         <sub><b>Big Stretch</b></sub>
       </td>
     </tr>
+  </table>
+  <table>
     <tr>
       <td align="center">
         <img src="docs/images/behavior-sit.webp" alt="Purru sitting and wagging its tail" width="220" /><br />
@@ -70,10 +72,6 @@ A lightweight 2D pixel-art companion that walks, naps, and plays along the botto
       <td align="center">
         <img src="docs/images/behavior-stand.webp" alt="Purru standing alertly" width="220" /><br />
         <sub><b>Curious Stand</b></sub>
-      </td>
-      <td align="center">
-        <img src="docs/images/purru-demo.webp" alt="Purru napping and roaming in full cycle" width="220" /><br />
-        <sub><b>Full Autonomous Cycle</b></sub>
       </td>
     </tr>
   </table>
