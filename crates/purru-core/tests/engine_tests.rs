@@ -211,3 +211,30 @@ fn toggle_sleep_and_wake_transitions_promptly_through_valid_states() {
     assert_eq!(wake_visited, vec!["sleep", "sit", "idle"]);
 }
 
+#[test]
+fn custom_demo_stage_bounds_clamp_within_rightmost_420px_and_flip() {
+    let (manifest, atlas) = load_orange_tabby();
+    let screen_w = 1920;
+    let mut engine = PetEngine::new(manifest, atlas, screen_w, 1.0, 1).unwrap();
+    engine.set_autonomous_brain(false);
+
+    let (rw, _) = engine.render_size();
+    let min_x = (screen_w - 420) as f64;
+    let max_x = (screen_w - rw as i32 - 25) as f64;
+    engine.set_custom_x_bounds(min_x, max_x);
+    engine.set_x_px(min_x + 40.0);
+    engine.set_facing(Facing::Left);
+    assert!(engine.request_urgent_state("run"));
+
+    let mut saw_bounce_right = false;
+    for _ in 0..80 {
+        let out = engine.tick(0.05);
+        assert!(out.x_px >= min_x as i32, "x {} left stage", out.x_px);
+        assert!(out.x_px <= max_x as i32, "x {} exceeded right pad", out.x_px);
+        if out.x_px <= min_x as i32 + 1 && !out.flip_x {
+            saw_bounce_right = true;
+        }
+    }
+    assert!(saw_bounce_right, "pet should bounce right at stage left edge");
+}
+

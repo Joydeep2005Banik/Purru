@@ -814,6 +814,7 @@ name = "purru-platform"
 version = "0.1.0"
 dependencies = [
  "log",
+ "purru-core",
  "rustix 0.38.44",
  "smithay-client-toolkit",
  "wayland-client",

@@ -13,3 +13,6 @@ smithay-client-toolkit = { version = "0.19", default-features = false }
 wayland-client = "0.31"
 wayland-protocols-wlr = { version = "0.3", features = ["client"] }
 x11rb = { version = "0.13", features = ["xfixes", "shape", "randr"] }
+
+[dev-dependencies]
+purru-core = { path = "../purru-core" }

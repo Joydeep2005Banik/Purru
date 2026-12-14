@@ -101,6 +101,8 @@ pub struct PetEngine {
     render_width: u32,
     render_height: u32,
     paused_sleep: bool,
+    autonomous_brain: bool,
+    custom_x_bounds: Option<(f64, f64)>,
     force_redraw: bool,
 }
 
@@ -133,6 +135,8 @@ impl PetEngine {
             render_width,
             render_height,
             paused_sleep: false,
+            autonomous_brain: true,
+            custom_x_bounds: None,
             force_redraw: true,
         })
     }
@@ -213,7 +217,42 @@ impl PetEngine {
         self.fsm.request_target(&self.manifest, target)
     }
 
+    pub fn request_urgent_state(&mut self, target: &str) -> bool {
+        self.fsm.request_urgent_target(&self.manifest, target)
+    }
+
+    pub fn set_autonomous_brain(&mut self, enabled: bool) {
+        self.autonomous_brain = enabled;
+    }
+
+    pub fn set_custom_x_bounds(&mut self, min_x: f64, max_x: f64) {
+        let clamped_max = max_x.max(min_x);
+        self.custom_x_bounds = Some((min_x, clamped_max));
+        self.x_px = self.x_px.clamp(min_x, clamped_max);
+        self.force_redraw = true;
+    }
+
+    pub fn set_facing(&mut self, facing: Facing) {
+        if self.facing != facing {
+            self.facing = facing;
+            self.force_redraw = true;
+        }
+    }
+
+    pub fn set_x_px(&mut self, x: f64) {
+        let (min_x, max_x) = self.x_bounds();
+        self.x_px = x.clamp(min_x, max_x);
+        self.force_redraw = true;
+    }
+
+    pub fn x_bounds_px(&self) -> (f64, f64) {
+        self.x_bounds()
+    }
+
     fn x_bounds(&self) -> (f64, f64) {
+        if let Some((min_x, max_x)) = self.custom_x_bounds {
+            return (min_x, max_x);
+        }
         let pad = self.manifest.behavior.edge_padding_px as f64;
         let min_x = pad;
         let max_x = (self.screen_width as f64 - self.render_width as f64 - pad).max(min_x);
@@ -227,7 +266,7 @@ impl PetEngine {
 
         self.fsm.tick_timers(dt);
 
-        if !self.paused_sleep {
+        if !self.paused_sleep && self.autonomous_brain {
             self.brain.tick_and_maybe_decide(
                 dt,
                 &self.manifest,
@@ -265,9 +304,9 @@ impl PetEngine {
         {
             self.animator.reset();
             state_changed = true;
-            // Re-evaluate gentle random turn when transitioning into walk/run.
+            // Re-evaluate gentle random turn when autonomous brain enters walk/run.
             let new_name = self.fsm.current();
-            if new_name == "walk" || new_name == "run" {
+            if self.autonomous_brain && (new_name == "walk" || new_name == "run") {
                 self.facing = self.brain.maybe_flip_facing(self.x_px, min_x, max_x, self.facing);
             }
         }
