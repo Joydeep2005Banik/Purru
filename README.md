@@ -6,6 +6,10 @@
 
 *A cozy desktop cat*
 
+<p>
+  <img src="docs/images/purru-demo.webp" alt="Purru walking, hopping, and resting along the bottom screen border" width="460" />
+</p>
+
 A lightweight 2D pixel-art companion that walks, naps, and plays along the bottom edge of your screen while you work—built in memory of a beloved ginger-and-white cat.
 
 [![Latest Release](https://img.shields.io/badge/release-v0.1.0-orange?style=flat-square)](https://github.com/Joydeep2005Banik/Purru/releases/tag/v0.1.0)
@@ -14,10 +18,6 @@ A lightweight 2D pixel-art companion that walks, naps, and plays along the botto
 
 [Download](#download--releases) • [What's New](#whats-new-in-v010) • [Screenshots](#screenshots) • [How It Works](#how-it-works) • [Build from Source](#build-from-source) • [Roadmap](#roadmap)
 
-</div>
-
-<div align="center">
-  <img src="docs/images/purru-demo.webp" alt="Purru walking, hopping, and resting along the bottom screen border" width="460" />
 </div>
 
 ---
