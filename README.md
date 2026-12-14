@@ -4,7 +4,7 @@
 
 # Purru
 
-*A cozy desktop cat*
+*A little pixel cat that roams, naps, and keeps you company along your screen border.*
 
 <p>
   <img src="docs/images/purru-demo.webp" alt="Purru walking, hopping, and resting along the bottom screen border" width="460" />
