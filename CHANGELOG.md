@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Documentation suite under `docs/` (`GUIDE.md`, `ARCHITECTURE.md`, `SYSTEM_DESIGN.md`, `REPORTING_BUGS.md`, `FEATURE_REQUESTS.md`), `ROADMAP.md`, `CONTRIBUTING.md`, and `CHANGELOG.md`.
+- Repository license and governance files (`LICENSE`, `CODE_OF_CONDUCT.md`, `PRIVACY.md`, `SECURITY.md`).
+- Standardized GitHub YAML Issue Forms (`.github/ISSUE_TEMPLATE/`) and pull request template (`.github/pull_request_template.md`).
+
+### Changed
+- Revamped `README.md` into a product-focused landing page with quick-jump links, release download table, screenshot placeholders, and documentation links.
+
 ## [0.1.0] - 2026-12-13
 
 ### Added
