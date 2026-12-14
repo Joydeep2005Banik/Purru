@@ -16,7 +16,7 @@ A lightweight 2D pixel-art companion that walks, naps, and plays along the botto
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 [![Platforms](https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%26%20macOS%20planned-lightgrey?style=flat-square)](#download--releases)
 
-[Download](#download--releases) • [What's New](#whats-new-in-v010) • [Screenshots](#screenshots) • [How It Works](#how-it-works) • [Build from Source](#build-from-source) • [Roadmap](#roadmap)
+[What It Does](#what-it-does) · [Behaviors](#behaviors) · [What's New](#whats-new-in-v010) · [Downloads](#download--releases) · [How It Works](#how-it-works) · [Architecture](#architecture--system-design) · [Roadmap](#roadmap)
 
 </div>
 
@@ -29,6 +29,55 @@ A lightweight 2D pixel-art companion that walks, naps, and plays along the botto
 - **Natural Cat Behavior:** Decoupled delta-time (`dt`) animations route smoothly across `idle`, `walk`, `run`, `sit`, `sleep`, `jump`, `bat`, and `stretch` using weighted personality probabilities.
 - **System Control Tray:** Adjust display size (`0.75x`–`1.5x`), toggle **Nap (Sleep) / Wake Up**, switch coats, or quit cleanly from the D-Bus system tray.
 - **Ultra-Lightweight Footprint:** Pure-CPU 2D `wl_shm` / X11 blitting with adaptive idle sleep—no Electron or GPU driver bloat (~6.7 MB RAM, ~0.1% CPU on Fedora KDE Plasma Wayland).
+
+---
+
+## Behaviors
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="center">
+        <img src="docs/images/behavior-walk.webp" alt="Purru walking along the taskbar" width="340" /><br />
+        <sub><b>Walking</b></sub>
+      </td>
+      <td align="center">
+        <img src="docs/images/behavior-run.webp" alt="Purru running along the taskbar" width="340" /><br />
+        <sub><b>Zoomies & Running</b></sub>
+      </td>
+    </tr>
+  </table>
+  <table>
+    <tr>
+      <td align="center">
+        <img src="docs/images/behavior-jump.webp" alt="Purru hopping playfully" width="220" /><br />
+        <sub><b>Playful Hop</b></sub>
+      </td>
+      <td align="center">
+        <img src="docs/images/behavior-play.webp" alt="Purru waving its paw playfully" width="220" /><br />
+        <sub><b>Playful Pawing</b></sub>
+      </td>
+      <td align="center">
+        <img src="docs/images/behavior-stretch.webp" alt="Purru arching and stretching" width="220" /><br />
+        <sub><b>Big Stretch</b></sub>
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <img src="docs/images/behavior-sit.webp" alt="Purru sitting and wagging its tail" width="220" /><br />
+        <sub><b>Sitting & Tail Wag</b></sub>
+      </td>
+      <td align="center">
+        <img src="docs/images/behavior-stand.webp" alt="Purru standing alertly" width="220" /><br />
+        <sub><b>Curious Stand</b></sub>
+      </td>
+      <td align="center">
+        <img src="docs/images/purru-demo.webp" alt="Purru napping and roaming in full cycle" width="220" /><br />
+        <sub><b>Full Autonomous Cycle</b></sub>
+      </td>
+    </tr>
+  </table>
+</div>
 
 ---
 
@@ -51,14 +100,6 @@ See **[CHANGELOG.md](CHANGELOG.md)** or visit the **[v0.1.0 GitHub Release](http
 | **Linux (User-Local)** | Tarball + [`install.sh`](install.sh) ([`purru-linux-x86_64.tar.gz`](https://github.com/Joydeep2005Banik/Purru/releases/latest/download/purru-linux-x86_64.tar.gz)) | `curl -fsSL https://raw.githubusercontent.com/Joydeep2005Banik/Purru/main/install.sh \| sh` |
 | **Windows** | `.exe` / `.msi` | *Planned (see [ROADMAP.md](ROADMAP.md))* |
 | **macOS** | `.app` / `.dmg` | *Planned (see [ROADMAP.md](ROADMAP.md))* |
-
----
-
-## Screenshots
-
-| Walking the Screen Border | Napping Above the Taskbar | System Control Tray |
-| :---: | :---: | :---: |
-| <!-- Replace with docs/images/screenshot-walk.png --><img src="docs/images/screenshot-walk.png" alt="Purru walking along bottom border" width="260" /> | <!-- Replace with docs/images/screenshot-sleep.png --><img src="docs/images/screenshot-sleep.png" alt="Purru napping at the bottom edge" width="260" /> | <!-- Replace with docs/images/screenshot-tray.png --><img src="docs/images/screenshot-tray.png" alt="Purru system tray controls" width="260" /> |
 
 ---
 
