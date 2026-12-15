@@ -11,7 +11,7 @@ flowchart LR
     subgraph Tooling["Build & Asset Pipeline (xtask)"]
         Raw["Raw Sheet (assets/raw/coat/sprite.png)"] --> Pack["xtask pack-sprite"]
         Pack --> Packed["Atlas & Manifest (assets/pets/coat/)"]
-        Pkg["Packaging (packaging/linux/)"]
+        Pkg["Packaging Specs (packaging/linux/)"] --> BuildPkg["xtask build-rpm / build-appimage / build-tarball"]
     end
 
     subgraph Runtime["Runtime Workspace (crates/)"]
@@ -22,7 +22,7 @@ flowchart LR
         Platform --> X11["X11 Fallback (x11rb + XFixes)"]
     end
 
-    App -->|"cargo xtask build-rpm / build-appimage / build-tarball"| Pkg
+    App -->|"Release Binary (purru)"| BuildPkg
 ```
 
 | Path | Role |

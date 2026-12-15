@@ -65,7 +65,7 @@ Because Purru's overlay is 100% click-through, you control it from the **Purru**
 | `--pet-dir <path>` | — | Extra directory to scan for custom `<coat>/pet.toml` + `atlas.png` coats. |
 | `--state <name>` | `sit` | Starting state (`idle`, `walk`, `run`, `sit`, `sleep`, `jump`, `bat`, `stretch`). |
 | `--no-tray` | `false` | Disable the D-Bus system tray icon. |
-| `--quit` | `false` | Signal a running Purru instance (`$XDG_RUNTIME_DIR/purru.pid`) to exit cleanly. |
+| `--quit` | `false` | Signal a running Purru instance (`$XDG_RUNTIME_DIR/purru.pid` or `/tmp/purru-<uid>.pid`) to exit cleanly. |
 | `--version` | — | Print Purru version and exit. |
 
 ---

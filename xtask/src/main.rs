@@ -63,9 +63,10 @@ fn build_rpm(root: &Path) -> Result<(), String> {
     if arch_dir.exists() {
         let _ = fs::remove_dir_all(&arch_dir);
     }
-    for sub in ["BUILD", "RPMS", "SOURCES", "SPECS", "SRPMS"] {
+    for sub in ["BUILD", "RPMS", "SOURCES", "SPECS", "SRPMS", "TMP"] {
         fs::create_dir_all(topdir.join(sub)).map_err(|e| format!("mkdir {sub}: {e}"))?;
     }
+    let rpm_tmp = topdir.join("TMP");
 
     let sources = topdir.join("SOURCES");
     fs::copy(&bin, sources.join("purru")).map_err(|e| format!("copy bin: {e}"))?;
@@ -89,13 +90,13 @@ fn build_rpm(root: &Path) -> Result<(), String> {
 
     let version = env!("CARGO_PKG_VERSION");
     let status = ProcCommand::new("rpmbuild")
-        .env("TMPDIR", "/tmp")
+        .env("TMPDIR", &rpm_tmp)
         .args([
             "-bb",
             "--define",
             &format!("_topdir {}", topdir.display()),
             "--define",
-            "_tmppath /tmp",
+            &format!("_tmppath {}", rpm_tmp.display()),
             "--define",
             &format!("pkg_version {version}"),
             &spec_dst.to_string_lossy(),

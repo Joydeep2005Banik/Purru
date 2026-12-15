@@ -130,10 +130,10 @@ For deeper technical details, see **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
 ```mermaid
 flowchart LR
-    Assets["Coat Assets (pet.toml + atlas.png)"] --> Core["purru-core (dt Animator, BFS FSM, Brain)"]
-    App["purru-app (Event Loop + D-Bus Tray)"] --> Core
-    Core -->|"Premultiplied BGRA Buffer"| Platform["purru-platform (Wayland wlr-layer-shell / X11)"]
-    App -->|"Position, Size & Present"| Platform
+    Assets["Coat Assets (pet.toml + atlas.png)"] --> App["purru-app (Event Loop + D-Bus Tray)"]
+    App -->|"dt & State Step"| Core["purru-core (Animator, BFS FSM, Brain)"]
+    Core -->|"Premultiplied BGRA Buffer"| App
+    App -->|"Buffer, Position, Size & Present"| Platform["purru-platform (Wayland wlr-layer-shell / X11)"]
 ```
 
 - **`purru-core` (`crates/purru-core/`):** OS-agnostic manifest loader, nearest-neighbor sprite blitter, BFS state router, and weighted cat behavior engine.

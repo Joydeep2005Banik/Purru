@@ -238,3 +238,18 @@ fn custom_demo_stage_bounds_clamp_within_rightmost_420px_and_flip() {
     assert!(saw_bounce_right, "pet should bounce right at stage left edge");
 }
 
+#[test]
+fn validate_schema_rejects_atlas_path_traversal() {
+    let (mut manifest, _) = load_orange_tabby();
+    for bad_path in ["../../etc/passwd", "/etc/passwd", "./atlas.png", ""] {
+        manifest.meta.atlas = bad_path.to_string();
+        let err = manifest.validate_schema().unwrap_err();
+        assert!(
+            err.contains("invalid meta.atlas path"),
+            "unexpected error for {bad_path:?}: {err}"
+        );
+    }
+    manifest.meta.atlas = "sub/atlas.png".to_string();
+    assert!(manifest.validate_schema().is_ok());
+}
+

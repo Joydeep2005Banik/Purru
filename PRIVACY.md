@@ -9,5 +9,5 @@
 - **True Click-Through Transparency:** On Wayland (`wl_region`) and X11 (`XFixes`), Purru sets an empty input region and `KeyboardInteractivity::None`, meaning mouse clicks, scrolls, and keystrokes never reach Purru's overlay window.
 
 ## Local Files Created at Runtime
-- `$XDG_RUNTIME_DIR/purru.pid` (or `/tmp/purru.pid` fallback): Stores Purru's process ID solely so `purru --quit` can stop a running instance cleanly, and is removed on exit.
+- `$XDG_RUNTIME_DIR/purru.pid` (or `/tmp/purru-<uid>.pid` fallback): Stores Purru's process ID solely so `purru --quit` can stop a running instance cleanly, and is removed on exit.
 

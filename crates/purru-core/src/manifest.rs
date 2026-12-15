@@ -99,6 +99,17 @@ impl PetManifest {
     }
 
     pub fn validate_schema(&self) -> Result<(), String> {
+        let atlas_path = std::path::Path::new(&self.meta.atlas);
+        if atlas_path.as_os_str().is_empty()
+            || !atlas_path
+                .components()
+                .all(|c| matches!(c, std::path::Component::Normal(_)))
+        {
+            return Err(format!(
+                "invalid meta.atlas path '{}': must be a clean relative path without parent traversal",
+                self.meta.atlas
+            ));
+        }
         if self.meta.cell_width == 0 || self.meta.cell_height == 0 {
             return Err("cell_width and cell_height must be > 0".into());
         }

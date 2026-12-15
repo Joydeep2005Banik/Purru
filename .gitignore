@@ -5,4 +5,26 @@
 *.AppImage
 AppDir/
 dist/
+build/
+*.tar.gz
+
+# Python caches & environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Raw video captures
+*.webm
+*.mp4
+*.mov
+*.mkv
+
+# Editor / OS clutter
+.vscode/
+.idea/
+.ruby-lsp/
+*.swp
+.DS_Store
 

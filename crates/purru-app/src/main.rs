@@ -80,7 +80,8 @@ fn pid_file_path() -> PathBuf {
     if let Some(dir) = std::env::var_os("XDG_RUNTIME_DIR") {
         PathBuf::from(dir).join("purru.pid")
     } else {
-        std::env::temp_dir().join("purru.pid")
+        let uid = rustix::process::getuid().as_raw();
+        std::env::temp_dir().join(format!("purru-{uid}.pid"))
     }
 }
 

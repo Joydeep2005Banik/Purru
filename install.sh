@@ -46,6 +46,17 @@ if [ "$ARCH" != "x86_64" ]; then
     exit 1
 fi
 
+download_file() {
+    if command -v curl >/dev/null 2>&1; then
+        curl -fsSL "$1" -o "$2"
+    elif command -v wget >/dev/null 2>&1; then
+        wget -qO "$2" "$1"
+    else
+        echo "Error: curl or wget is required." >&2
+        exit 1
+    fi
+}
+
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
 
@@ -54,17 +65,32 @@ if [ -n "${PURRU_LOCAL_TARBALL:-}" ]; then
     cp "$PURRU_LOCAL_TARBALL" "$TARBALL"
 else
     if [ "$VERSION" = "latest" ]; then
-        URL="https://github.com/$REPO/releases/latest/download/purru-linux-x86_64.tar.gz"
+        BASE_URL="https://github.com/$REPO/releases/latest/download"
     else
-        URL="https://github.com/$REPO/releases/download/$VERSION/purru-linux-x86_64.tar.gz"
+        BASE_URL="https://github.com/$REPO/releases/download/$VERSION"
     fi
+    URL="$BASE_URL/purru-linux-x86_64.tar.gz"
+    SUMS_URL="$BASE_URL/SHA256SUMS.txt"
+    SUMS_FILE="$TMP_DIR/SHA256SUMS.txt"
+
     echo "Downloading Purru from $URL ..."
-    if command -v curl >/dev/null 2>&1; then
-        curl -fsSL "$URL" -o "$TARBALL"
-    elif command -v wget >/dev/null 2>&1; then
-        wget -qO "$TARBALL" "$URL"
+    download_file "$URL" "$TARBALL"
+    download_file "$SUMS_URL" "$SUMS_FILE"
+
+    EXPECTED_LINE="$(grep -E '^[0-9a-fA-F]{64}[[:space:]]+\*?purru-linux-x86_64\.tar\.gz$' "$SUMS_FILE" | head -n 1 || true)"
+    if [ -z "$EXPECTED_LINE" ]; then
+        echo "Error: checksum for purru-linux-x86_64.tar.gz not found in SHA256SUMS.txt." >&2
+        exit 1
+    fi
+    printf '%s\n' "$EXPECTED_LINE" > "$TMP_DIR/purru.sha256"
+
+    echo "Verifying SHA-256 checksum..."
+    if command -v sha256sum >/dev/null 2>&1; then
+        (cd "$TMP_DIR" && sha256sum -c purru.sha256)
+    elif command -v shasum >/dev/null 2>&1; then
+        (cd "$TMP_DIR" && shasum -a 256 -c purru.sha256)
     else
-        echo "Error: curl or wget is required." >&2
+        echo "Error: sha256sum (or shasum) is required to verify download integrity." >&2
         exit 1
     fi
 fi
