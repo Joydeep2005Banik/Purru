@@ -6,23 +6,21 @@ This document describes the core runtime mechanics, sprite preprocessing pipelin
 
 ## 1. Runtime Data & Control Flow
 
-```text
-  [D-Bus Tray Thread (zbus)] ──TrayCommand + eventfd──┐
-                                                      ▼
-  [Wayland / X11 Fd] ──poll(fds, next_wake)──► [Main Event Loop (purru-app)]
-                                                      │
-                                                      ▼  dt (Instant)
-                                               [PetEngine::tick]
-                                                 ├─ BehaviorBrain (weighted goal)
-                                                 ├─ StateMachine (BFS path queue)
-                                                 ├─ Animator (frame timer)
-                                                 └─ 1D Mover (x_px, facing)
-                                                      │
-                                                      ▼  when needs_redraw
-                                               [SpriteAtlas::render_frame_bgra_premul]
-                                                      │
-                                                      ▼  64 KB–256 KB buffer
-                                               [OverlayBackend (wl_shm / XPutImage)]
+```mermaid
+flowchart TD
+    Tray["D-Bus Tray Thread (zbus)"] -->|"TrayCommand + WakeupSignal (eventfd)"| Loop["Main Event Loop (purru-app)"]
+    Fd["Wayland / X11 Socket Fd"] -->|"poll(fds, next_wake_after_sec)"| Loop
+    Loop -->|"dt (Instant)"| Tick["PetEngine::tick (crates/purru-core)"]
+
+    subgraph Engine["PetEngine Pipeline"]
+        Tick --> Brain["BehaviorBrain (Weighted Goal Selection)"]
+        Brain --> FSM["StateMachine (BFS Transition Queue)"]
+        FSM --> Anim["Animator (Decoupled Frame Timer)"]
+        Anim --> Mover["1D Mover (x_px, facing)"]
+    end
+
+    Mover -->|"when needs_redraw"| Blit["SpriteAtlas::render_frame_bgra_premul"]
+    Blit -->|"64 KB - 256 KB buffer"| Overlay["OverlayBackend (wl_shm / XPutImage)"]
 ```
 
 ---
@@ -39,13 +37,32 @@ This document describes the core runtime mechanics, sprite preprocessing pipelin
 
 Valid transitions are declared per state in `assets/pets/<coat>/pet.toml`:
 
-```text
-  sleep ◄──► sit ◄──► bat
-              │  ▲
-              ▼  │
-            stretch ──► idle ◄──► walk ◄──► run
-                         ▲         │         │
-                         └────► jump ◄───────┘
+```mermaid
+stateDiagram-v2
+    [*] --> sit
+    sleep --> sit : wake up
+    sit --> sleep : curl up
+    sit --> bat : playful paw
+    sit --> stretch : stand and stretch
+    sit --> idle : stand up
+    bat --> sit : settle down
+    bat --> idle : stand up
+    stretch --> idle : finish stretch
+    stretch --> sit : sit back down
+    idle --> sit : sit down
+    idle --> bat : drop and bat
+    idle --> stretch : stretch
+    idle --> walk : start walking
+    idle --> run : zoomies
+    idle --> jump : hop
+    walk --> idle : slow down
+    walk --> run : accelerate
+    walk --> jump : hop
+    run --> walk : decelerate
+    run --> idle : skid to stop
+    run --> jump : leap
+    jump --> idle : land
+    jump --> walk : land in stride
 ```
 
 - **BFS Path Routing (`crates/purru-core/src/fsm.rs`):** When `BehaviorBrain` selects a goal not directly adjacent to the current state (e.g., `sleep` → `walk`), `shortest_transition_path` computes and queues the intermediate path (`sit` → `idle` → `walk`).

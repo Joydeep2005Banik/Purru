@@ -128,14 +128,12 @@ For deeper technical details, see **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
 ## Architecture & System Design
 
-```text
-  [assets/pets/<coat>/pet.toml + atlas.png]
-                     │
-                     ▼
-   purru-core (dt Animator, BFS FSM, Weighted Brain)
-                     │
-                     ▼  Premultiplied BGRA Buffer
-  purru-platform (Wayland wlr-layer-shell / X11 Fallback) ◄── purru-app (Loop + D-Bus Tray)
+```mermaid
+flowchart LR
+    Assets["Coat Assets (pet.toml + atlas.png)"] --> Core["purru-core (dt Animator, BFS FSM, Brain)"]
+    App["purru-app (Event Loop + D-Bus Tray)"] --> Core
+    Core -->|"Premultiplied BGRA Buffer"| Platform["purru-platform (Wayland wlr-layer-shell / X11)"]
+    App -->|"Position, Size & Present"| Platform
 ```
 
 - **`purru-core` (`crates/purru-core/`):** OS-agnostic manifest loader, nearest-neighbor sprite blitter, BFS state router, and weighted cat behavior engine.

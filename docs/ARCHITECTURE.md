@@ -4,21 +4,37 @@ Purru is organized as a lean Rust Cargo workspace (`Cargo.toml`) separating core
 
 ---
 
-## Workspace Structure
+## Workspace Architecture
 
-```text
-Purru/
-├── Cargo.toml                  # Workspace definition & LTO/size-optimized release profile
-├── crates/
-│   ├── purru-core/             # Pure OS-agnostic simulation, manifest, atlas, FSM & brain
-│   ├── purru-platform/         # OverlayBackend trait + Wayland/X11 implementations
-│   └── purru-app/              # CLI, embedded/disk coat registry, adaptive loop & D-Bus tray
-├── xtask/                      # Build tooling (`pack-sprite`, `build-rpm`, `build-appimage`, `build-tarball`)
-├── assets/
-│   ├── raw/<coat>/sprite.png   # Source green-screen sprite sheet
-│   └── pets/<coat>/            # Packed runtime `atlas.png` + `pet.toml`
-└── packaging/linux/            # `purru.desktop`, `purru.spec`, `AppRun`, hicolor icons
+```mermaid
+flowchart LR
+    subgraph Tooling["Build & Asset Pipeline (xtask)"]
+        Raw["Raw Sheet (assets/raw/coat/sprite.png)"] --> Pack["xtask pack-sprite"]
+        Pack --> Packed["Atlas & Manifest (assets/pets/coat/)"]
+        Pkg["Packaging (packaging/linux/)"]
+    end
+
+    subgraph Runtime["Runtime Workspace (crates/)"]
+        Packed --> Core["purru-core (Manifest, Atlas, FSM, Brain)"]
+        App["purru-app (CLI, Loop, zbus Tray)"] --> Core
+        App --> Platform["purru-platform (OverlayBackend)"]
+        Platform --> Wayland["Wayland (zwlr_layer_shell_v1 + wl_shm)"]
+        Platform --> X11["X11 Fallback (x11rb + XFixes)"]
+    end
+
+    App -->|"cargo xtask build-rpm / build-appimage / build-tarball"| Pkg
 ```
+
+| Path | Role |
+| :--- | :--- |
+| `Cargo.toml` | Workspace definition & LTO/size-optimized release profile |
+| `crates/purru-core/` | OS-agnostic simulation, manifest, atlas blitter, FSM & brain |
+| `crates/purru-platform/` | `OverlayBackend` trait + Wayland/X11 implementations |
+| `crates/purru-app/` | CLI, embedded/disk coat registry, adaptive loop & D-Bus tray |
+| `xtask/` | Build tooling (`pack-sprite`, `build-rpm`, `build-appimage`, `build-tarball`) |
+| `assets/raw/<coat>/` | Source green-screen sprite sheet (`sprite.png`) |
+| `assets/pets/<coat>/` | Packed runtime `atlas.png` + `pet.toml` |
+| `packaging/linux/` | `purru.desktop`, `purru.spec`, `AppRun`, and hicolor icons |
 
 ---
 
