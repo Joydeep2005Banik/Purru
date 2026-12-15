@@ -8,12 +8,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Developer-only recording runner scripts (`scripts/demo.py` and per-behavior `scripts/demo_*.py`) with `crates/purru-platform/examples/demo_stage.rs` and custom stage bounds helpers on `PetEngine` (`crates/purru-core/src/engine.rs`).
 - Documentation suite under `docs/` (`GUIDE.md`, `ARCHITECTURE.md`, `SYSTEM_DESIGN.md`, `REPORTING_BUGS.md`, `FEATURE_REQUESTS.md`), `ROADMAP.md`, `CONTRIBUTING.md`, and `CHANGELOG.md`.
 - Repository license and governance files (`LICENSE`, `CODE_OF_CONDUCT.md`, `PRIVACY.md`, `SECURITY.md`).
-- Standardized GitHub YAML Issue Forms (`.github/ISSUE_TEMPLATE/`) and pull request template (`.github/pull_request_template.md`).
+- Standardized GitHub YAML Issue Forms (`.github/ISSUE_TEMPLATE/`), pull request template (`.github/pull_request_template.md`), and automated GitHub release notes config (`.github/release.yml`).
+- Animated WebP hero demo and 7 per-behavior WebP showcase clips under `docs/images/`.
 
 ### Changed
-- Revamped `README.md` into a product-focused landing page with quick-jump links, release download table, screenshot placeholders, and documentation links.
+- Revamped `README.md` into a product-focused landing page with hero preview, symmetrical **Behaviors** showcase, release download table, quick-jump links, and documentation links.
+- Replaced ASCII architecture and state-machine diagrams in `README.md`, `docs/ARCHITECTURE.md`, and `docs/SYSTEM_DESIGN.md` with native Mermaid diagrams.
+- Updated `.github/workflows/release.yml` to attach curated `CHANGELOG.md` release notes alongside categorized GitHub release notes.
+
+### Fixed
+- Trimmed the initial 1.0s notification toast from `docs/images/behavior-run.webp`.
 
 ## [0.1.0] - 2026-12-13
 
@@ -36,4 +43,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 [Unreleased]: https://github.com/Joydeep2005Banik/Purru/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/Joydeep2005Banik/Purru/releases/tag/v0.1.0
-

@@ -73,6 +73,8 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-22.04
     steps:
+      - uses: actions/checkout@v4
+
       - uses: actions/download-artifact@v4
         with:
           path: release-assets
@@ -85,9 +87,31 @@ jobs:
           sha256sum Purru-x86_64.AppImage purru-linux-x86_64.tar.gz *.rpm > SHA256SUMS.txt
           cat SHA256SUMS.txt
 
+      - name: Extract changelog notes
+        id: notes
+        run: |
+          python3 - << 'EOF'
+          import os, pathlib, re
+          tag = os.environ["GITHUB_REF_NAME"]
+          ver = tag.lstrip("v")
+          text = pathlib.Path("CHANGELOG.md").read_text()
+          pattern = re.compile(rf"^## \[{re.escape(ver)}\][^\n]*\n(.*?)(?=^## \[|\Z)", re.M | re.S)
+          m = pattern.search(text)
+          body = m.group(1).strip() if m else ""
+          if body:
+              pathlib.Path("release_notes.md").write_text(body + "\n\n---\n")
+              has_notes = "true"
+          else:
+              has_notes = "false"
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"has_notes={has_notes}\n")
+          EOF
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          name: Purru ${{ github.ref_name }}
+          body_path: ${{ steps.notes.outputs.has_notes == 'true' && 'release_notes.md' || '' }}
           generate_release_notes: true
           files: release-assets/*
 
