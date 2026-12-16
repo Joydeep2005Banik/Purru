@@ -108,7 +108,6 @@
     if (nextAlt) previewImg.setAttribute("alt", nextAlt);
     if (nextCaption) previewCaption.textContent = nextCaption;
 
-    tab.scrollIntoView({ block: "nearest", inline: "nearest" });
     if (moveFocus) {
       tab.focus();
     }

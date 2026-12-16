@@ -18,7 +18,7 @@
   <link rel="icon" type="image/png" href="assets/purru-icon-64.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pixelify+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <script src="app.js" defer></script>
 </head>
@@ -70,18 +70,92 @@
           </div>
         </div>
 
-        <section id="behaviors" class="stage-card" aria-labelledby="behaviors-heading">
-          <h2 id="behaviors-heading" class="visually-hidden">Interactive Cat Behaviors</h2>
-          <div id="behavior-panel" class="stage-screen" role="tabpanel" aria-labelledby="tab-full">
+        <div class="stage-card hero-stage-card">
+          <div class="stage-screen">
             <span id="cat-bubble" class="speech-bubble" aria-hidden="true">prrr...</span>
             <button type="button" id="cat-trigger" class="cat-trigger" aria-label="Pet Purru to see a cozy reaction">
-              <img id="behavior-preview" class="pixel-art" src="assets/purru-demo.webp" alt="Purru walking, hopping, and resting along the bottom screen border" width="340" height="165" />
+              <img class="pixel-art" src="assets/purru-demo.webp" alt="Purru walking, hopping, and resting along the bottom screen border" width="360" height="172" />
             </button>
+          </div>
+          <div class="stage-caption">
+            <span>Runs quietly along your screen border</span>
+            <span class="stage-hint">Click Purru!</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="section section-alt">
+      <div class="container download-wrap">
+        <div class="section-head">
+          <h2>Download Purru</h2>
+          <p>Pick your operating system. Linux runs out of the box with a single installer or portable AppImage.</p>
+        </div>
+
+        <div class="os-stack">
+          <article class="os-card os-card--featured">
+            <div class="pixel-ears" aria-hidden="true">
+              <span class="pixel-ear"></span>
+              <span class="pixel-ear"></span>
+            </div>
+            <div class="os-card-head">
+              <h3>Linux (x86_64)</h3>
+              <span class="status-pill status-pill--ready">Available Now</span>
+            </div>
+
+            <p class="os-subhead">Quick Terminal Install</p>
+            <div class="cmd-box">
+              <code id="install-cmd">curl -fsSL https://raw.githubusercontent.com/Joydeep2005Banik/Purru/main/install.sh | sh</code>
+              <button type="button" id="copy-install-btn" class="copy-btn">Copy</button>
+            </div>
+            <span id="copy-status" class="visually-hidden" aria-live="polite"></span>
+            <p class="note-small">Works on Ubuntu, Fedora, Arch, Linux Mint &amp; more — no admin password needed.</p>
+
+            <p class="os-subhead">Direct Single-File Download</p>
+            <div class="appimage-row">
+              <a href="https://github.com/Joydeep2005Banik/Purru/releases/latest/download/Purru-x86_64.AppImage" class="btn btn-primary">
+                Download AppImage
+              </a>
+            </div>
+            <p class="note-small">
+              Run anytime with <code class="inline-code">chmod +x Purru-x86_64.AppImage &amp;&amp; ./Purru-x86_64.AppImage</code>
+            </p>
+          </article>
+
+          <article class="os-card os-card--planned">
+            <div class="os-card-head">
+              <h3>Windows</h3>
+              <span class="status-pill">Planned</span>
+            </div>
+            <p class="note-small">Not yet available — Windows support is planned for an upcoming release. <a href="https://github.com/Joydeep2005Banik/Purru/blob/main/ROADMAP.md" class="text-link">Follow Windows progress on GitHub →</a></p>
+          </article>
+
+          <article class="os-card os-card--planned">
+            <div class="os-card-head">
+              <h3>macOS</h3>
+              <span class="status-pill">Planned</span>
+            </div>
+            <p class="note-small">Not yet available — macOS support is planned for an upcoming release. <a href="https://github.com/Joydeep2005Banik/Purru/blob/main/ROADMAP.md" class="text-link">Follow macOS progress on GitHub →</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="behaviors" class="section">
+      <div class="container behaviors-wrap">
+        <div class="section-head">
+          <h2>Behaviors</h2>
+          <p>Smooth, weighted cat animations that transition naturally instead of jumping randomly between poses.</p>
+        </div>
+
+        <div class="stage-card stage-card--wide">
+          <div id="behavior-panel" class="stage-screen stage-screen--wide" role="tabpanel" aria-labelledby="tab-full">
+            <img id="behavior-preview" class="pixel-art" src="assets/purru-demo.webp" alt="Purru walking, hopping, and resting along the bottom screen border" width="420" height="200" />
           </div>
 
           <div class="stage-caption">
             <span id="behavior-caption">Full autonomous cycle along the bottom border</span>
-            <span class="stage-hint">Click Purru!</span>
+            <span class="stage-hint">Select a pose</span>
           </div>
 
           <div class="tablist" role="tablist" aria-label="Choose a cat behavior preview">
@@ -118,73 +192,11 @@
               data-alt="Purru standing alertly and blinking"
               data-caption="Standing alert and blinking">Stand</button>
           </div>
-        </section>
-      </div>
-    </section>
-
-    <section id="download" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <h2>Download Purru</h2>
-          <p>Pick your operating system. Linux runs out of the box with a single installer or portable AppImage.</p>
-        </div>
-
-        <div class="os-grid">
-          <article class="os-card os-card--featured">
-            <div class="pixel-ears" aria-hidden="true">
-              <span class="pixel-ear"></span>
-              <span class="pixel-ear"></span>
-            </div>
-            <div class="os-card-head">
-              <h3>Linux (x86_64)</h3>
-              <span class="status-pill status-pill--ready">Available Now</span>
-            </div>
-
-            <p class="os-subhead">Quick Terminal Install</p>
-            <div class="cmd-box">
-              <code id="install-cmd">curl -fsSL https://raw.githubusercontent.com/Joydeep2005Banik/Purru/main/install.sh | sh</code>
-              <button type="button" id="copy-install-btn" class="copy-btn">Copy</button>
-            </div>
-            <span id="copy-status" class="visually-hidden" aria-live="polite"></span>
-            <p class="note-small">Works on Ubuntu, Fedora, Arch, Linux Mint &amp; more — no admin password needed.</p>
-
-            <p class="os-subhead">Direct Single-File Download</p>
-            <div class="appimage-row">
-              <a href="https://github.com/Joydeep2005Banik/Purru/releases/latest/download/Purru-x86_64.AppImage" class="btn btn-primary">
-                Download AppImage
-              </a>
-            </div>
-            <p class="note-small">
-              Run anytime with <code class="inline-code">chmod +x Purru-x86_64.AppImage &amp;&amp; ./Purru-x86_64.AppImage</code>
-            </p>
-          </article>
-
-          <article class="os-card">
-            <div class="os-card-head">
-              <h3>Windows</h3>
-              <span class="status-pill">Planned</span>
-            </div>
-            <p class="note-small">Not yet available — Windows support is planned for an upcoming release.</p>
-            <p class="note-small">
-              <a href="https://github.com/Joydeep2005Banik/Purru/blob/main/ROADMAP.md" class="text-link">Follow Windows progress on GitHub →</a>
-            </p>
-          </article>
-
-          <article class="os-card">
-            <div class="os-card-head">
-              <h3>macOS</h3>
-              <span class="status-pill">Planned</span>
-            </div>
-            <p class="note-small">Not yet available — macOS support is planned for an upcoming release.</p>
-            <p class="note-small">
-              <a href="https://github.com/Joydeep2005Banik/Purru/blob/main/ROADMAP.md" class="text-link">Follow macOS progress on GitHub →</a>
-            </p>
-          </article>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section section-alt">
       <div class="container">
         <div class="section-head">
           <h2>Built to stay cozy and out of your way</h2>
@@ -212,7 +224,7 @@
       </div>
     </section>
 
-    <section id="how-it-works" class="section section-alt">
+    <section id="how-it-works" class="section">
       <div class="container">
         <div class="section-head">
           <h2>How It Works</h2>
@@ -239,7 +251,7 @@
       </div>
     </section>
 
-    <section id="stats" class="section">
+    <section id="stats" class="section section-alt">
       <div class="container">
         <div class="section-head">
           <h2>Purru in Numbers</h2>

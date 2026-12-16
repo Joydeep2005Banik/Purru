@@ -19,7 +19,7 @@
   --success: #2a7b4c;
   --shadow: 4px 4px 0 var(--border);
   --shadow-accent: 4px 4px 0 var(--border-strong);
-  --font-pixel: "Silkscreen", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-pixel: "Pixelify Sans", ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --radius: 6px;
   --max-w: 1060px;
@@ -154,9 +154,9 @@ img {
   color: var(--ink);
   text-decoration: none;
   font-family: var(--font-pixel);
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   min-block-size: 40px;
 }
 
@@ -212,7 +212,8 @@ img {
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font-pixel);
-  font-size: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 500;
   cursor: pointer;
   box-shadow: 2px 2px 0 var(--border);
 }
@@ -236,6 +237,22 @@ img {
 }
 
 /* Sections */
+#download,
+#behaviors,
+#how-it-works,
+#stats {
+  scroll-margin-top: 84px;
+}
+
+@media (max-width: 640px) {
+  #download,
+  #behaviors,
+  #how-it-works,
+  #stats {
+    scroll-margin-top: 120px;
+  }
+}
+
 .section {
   padding-block: 3.5rem;
 }
@@ -253,8 +270,9 @@ img {
 .section-head h2 {
   margin: 0 0 0.5rem;
   font-family: var(--font-pixel);
-  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
-  line-height: 1.25;
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  font-weight: 600;
+  line-height: 1.2;
 }
 
 .section-head p {
@@ -293,15 +311,17 @@ img {
   border-radius: var(--radius);
   box-shadow: 2px 2px 0 var(--border);
   font-family: var(--font-pixel);
-  font-size: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 500;
   color: var(--accent-ink);
 }
 
 .hero h1 {
   margin: 0 0 1rem;
   font-family: var(--font-pixel);
-  font-size: clamp(1.9rem, 4vw, 2.75rem);
-  line-height: 1.15;
+  font-size: clamp(2rem, 4.2vw, 2.9rem);
+  font-weight: 600;
+  line-height: 1.12;
   letter-spacing: -0.01em;
 }
 
@@ -327,7 +347,8 @@ img {
   padding: 0.65rem 1.25rem;
   border-radius: var(--radius);
   font-family: var(--font-pixel);
-  font-size: 0.875rem;
+  font-size: 0.95rem;
+  font-weight: 500;
   text-decoration: none;
   cursor: pointer;
   border: 2px solid var(--ink);
@@ -362,7 +383,7 @@ img {
   }
 }
 
-/* Interactive Behavior Stage */
+/* Interactive Hero & Behavior Stages */
 .stage-card {
   background: var(--surface);
   border: 2px solid var(--border);
@@ -377,12 +398,23 @@ img {
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  min-block-size: 230px;
+  min-block-size: 220px;
   padding: 2.25rem 1rem 0.75rem;
   background: var(--stage-bg);
   border: 2px solid var(--stage-border);
   border-radius: 4px;
   overflow: hidden;
+}
+
+.stage-screen--wide {
+  min-block-size: 240px;
+  padding-block: 1.5rem 1rem;
+}
+
+.stage-screen--wide img {
+  width: min(100%, 420px);
+  max-block-size: 200px;
+  object-fit: contain;
 }
 
 .cat-trigger {
@@ -399,8 +431,8 @@ img {
 }
 
 .cat-trigger img {
-  width: min(100%, 340px);
-  max-block-size: 165px;
+  width: min(100%, 360px);
+  max-block-size: 172px;
   object-fit: contain;
 }
 
@@ -409,14 +441,15 @@ img {
   top: 0.75rem;
   left: 50%;
   transform: translateX(-50%);
-  padding: 0.3rem 0.7rem;
+  padding: 0.3rem 0.75rem;
   background: #faf7f2;
   color: #1e1e24;
   border: 2px solid #e8833a;
   border-radius: 4px;
   box-shadow: 2px 2px 0 #090a0f;
   font-family: var(--font-pixel);
-  font-size: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 500;
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
@@ -439,26 +472,36 @@ img {
 
 .stage-caption {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 0.75rem;
-  margin-block: 0.65rem 0.5rem;
-  font-size: 0.85rem;
+  gap: 0.5rem 0.75rem;
+  margin-block: 0.7rem 0.25rem;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 
 .stage-hint {
   font-family: var(--font-pixel);
-  font-size: 0.72rem;
+  font-size: 0.82rem;
+  font-weight: 500;
   color: var(--accent-ink);
+}
+
+.behaviors-wrap {
+  max-width: 780px;
+}
+
+.behaviors-wrap .stage-caption {
+  margin-block: 0.75rem 0.65rem;
 }
 
 .tablist {
   display: flex;
-  gap: 0.35rem;
-  overflow-x: auto;
-  padding-block: 0.25rem;
-  scrollbar-width: thin;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  padding-block-start: 0.65rem;
   border-block-start: 1px solid var(--border);
 }
 
@@ -466,13 +509,14 @@ img {
   position: relative;
   flex: none;
   min-block-size: 40px;
-  padding: 0.45rem 0.7rem;
+  padding: 0.45rem 0.85rem;
   background: transparent;
   color: var(--muted);
-  border: 0;
-  border-radius: 4px 4px 0 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
   font-family: var(--font-pixel);
-  font-size: 0.72rem;
+  font-size: 0.875rem;
+  font-weight: 500;
   cursor: pointer;
 }
 
@@ -484,6 +528,7 @@ img {
 .tab-btn[aria-selected="true"] {
   color: var(--accent-ink);
   background: var(--surface-alt);
+  border-color: var(--border);
 }
 
 .tab-btn[aria-selected="true"]::after {
@@ -493,18 +538,15 @@ img {
   border-block-end: 3px solid var(--accent-ink);
 }
 
-/* Download Section (3 OS Cards) */
-.os-grid {
-  display: grid;
-  grid-template-columns: 1.45fr 1fr 1fr;
-  gap: 1.5rem;
-  align-items: start;
+/* Download Section (Vertical Stack: Linux -> Windows -> macOS) */
+.download-wrap {
+  max-width: 780px;
 }
 
-@media (max-width: 920px) {
-  .os-grid {
-    grid-template-columns: 1fr;
-  }
+.os-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
 }
 
 .os-card {
@@ -520,6 +562,10 @@ img {
   margin-block-start: 14px;
   border-color: var(--ink);
   box-shadow: 5px 5px 0 var(--ink);
+}
+
+.os-card--planned {
+  padding: 1.2rem 1.5rem;
 }
 
 /* Subtle CSS pixel cat-ear accents atop the primary Linux card */
@@ -555,24 +601,27 @@ img {
 
 .os-card-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  margin-block-end: 0.85rem;
+  margin-block-end: 0.75rem;
 }
 
 .os-card h3 {
   margin: 0;
   font-family: var(--font-pixel);
-  font-size: 1.2rem;
+  font-size: 1.3rem;
+  font-weight: 600;
 }
 
 .status-pill {
   display: inline-block;
-  padding: 0.2rem 0.55rem;
+  padding: 0.22rem 0.6rem;
   border-radius: 4px;
   font-family: var(--font-pixel);
-  font-size: 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 500;
   border: 1px solid var(--border-strong);
   background: var(--surface-alt);
   color: var(--muted);
@@ -587,7 +636,8 @@ img {
 .os-subhead {
   margin: 1rem 0 0.4rem;
   font-family: var(--font-pixel);
-  font-size: 0.78rem;
+  font-size: 0.92rem;
+  font-weight: 500;
   color: var(--ink);
 }
 
@@ -621,7 +671,8 @@ img {
   border: 2px solid #0e1016;
   border-radius: 4px;
   font-family: var(--font-pixel);
-  font-size: 0.72rem;
+  font-size: 0.84rem;
+  font-weight: 500;
   cursor: pointer;
 }
 
@@ -688,7 +739,8 @@ img {
 .card h3 {
   margin: 0 0 0.45rem;
   font-family: var(--font-pixel);
-  font-size: 0.98rem;
+  font-size: 1.08rem;
+  font-weight: 600;
 }
 
 .card p {
@@ -725,7 +777,8 @@ img {
   border: 2px solid var(--ink);
   border-radius: 4px;
   font-family: var(--font-pixel);
-  font-size: 0.95rem;
+  font-size: 1rem;
+  font-weight: 600;
 }
 
 /* Live Stats */
@@ -752,14 +805,16 @@ img {
 .stat-label {
   margin: 0 0 0.35rem;
   font-family: var(--font-pixel);
-  font-size: 0.78rem;
+  font-size: 0.9rem;
+  font-weight: 500;
   color: var(--muted);
 }
 
 .stat-value {
   margin: 0;
   font-family: var(--font-pixel);
-  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+  font-weight: 600;
   color: var(--accent-ink);
   line-height: 1.2;
 }
@@ -783,7 +838,8 @@ img {
 .prose-header h1 {
   margin: 0 0 0.6rem;
   font-family: var(--font-pixel);
-  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+  font-weight: 600;
 }
 
 .prose-header p {
@@ -801,7 +857,8 @@ img {
 .prose-stack h2 {
   margin: 0 0 0.65rem;
   font-family: var(--font-pixel);
-  font-size: 1.08rem;
+  font-size: 1.18rem;
+  font-weight: 600;
 }
 
 .prose-stack ul {
