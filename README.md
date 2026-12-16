@@ -81,7 +81,7 @@ A lightweight 2D pixel-art companion that walks, naps, and plays along the botto
 
 ## What's New in `v0.1.0`
 
-**Purru `v0.1.0`** marks the initial Fedora & Linux release, shipping the embedded ginger-and-white cat (**Mochi**), `zwlr_layer_shell_v1` Wayland overlay + X11 fallback, 8-state smooth FSM transitions, D-Bus system tray controls, and standalone `.rpm`, `AppImage`, and `.tar.gz` packages.
+**Purru `v0.1.0`** marks the initial Linux release, shipping the embedded ginger-and-white cat (**Mochi**), `zwlr_layer_shell_v1` Wayland overlay + X11 fallback, 8-state smooth FSM transitions, D-Bus system tray controls, and a single universal `AppImage` package.
 
 See **[CHANGELOG.md](CHANGELOG.md)** or visit the **[v0.1.0 GitHub Release](https://github.com/Joydeep2005Banik/Purru/releases/tag/v0.1.0)** for full release notes.
 

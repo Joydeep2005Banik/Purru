@@ -6,27 +6,10 @@ This guide covers installing, launching, controlling, and customizing **Purru** 
 
 ## 1. Installation
 
-Download packages from the **[v0.1.0 Release](https://github.com/Joydeep2005Banik/Purru/releases/tag/v0.1.0)** or the **[Releases](https://github.com/Joydeep2005Banik/Purru/releases)** page.
+Download **`Purru-x86_64.AppImage`** (and `SHA256SUMS.txt`) from the **[v0.1.0 Release](https://github.com/Joydeep2005Banik/Purru/releases/tag/v0.1.0)** or the **[Releases](https://github.com/Joydeep2005Banik/Purru/releases)** page.
 
-### Fedora / RHEL (`.rpm`)
-Install directly with `dnf` (installs `/usr/bin/purru`, `/usr/share/applications/purru.desktop`, and icons):
-```bash
-sudo dnf install https://github.com/Joydeep2005Banik/Purru/releases/latest/download/purru-x86_64.rpm
-```
-Or install a downloaded `.rpm` file locally:
-```bash
-sudo dnf install ./purru-0.1.0-1.x86_64.rpm
-```
-
-### Portable AppImage (Any Linux Distro)
-No installation required:
-```bash
-chmod +x Purru-x86_64.AppImage
-./Purru-x86_64.AppImage
-```
-
-### User-Local Terminal Installer (`install.sh`)
-Installs `purru` into `~/.local/bin/purru` and the desktop launcher entry + icons into `~/.local/share/`:
+### Universal Terminal Installer (`install.sh` — Any Linux Distro)
+Verifies `SHA256SUMS.txt`, extracts `Purru-x86_64.AppImage`, and installs `purru` into `~/.local/bin/purru` plus the desktop launcher entry and icon into `~/.local/share/` without `sudo`:
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Joydeep2005Banik/Purru/main/install.sh | sh
 ```
@@ -34,6 +17,14 @@ To uninstall:
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Joydeep2005Banik/Purru/main/install.sh | sh -s -- --uninstall
 ```
+
+### Portable AppImage (Zero Install)
+Run `Purru-x86_64.AppImage` directly from any location:
+```bash
+chmod +x Purru-x86_64.AppImage
+./Purru-x86_64.AppImage
+```
+*(Newer Ubuntu/Debian releases may require `sudo apt install libfuse2` or `libfuse2t64` to execute AppImages directly; the `install.sh` one-liner works without FUSE.)*
 
 ---
 

@@ -8,7 +8,7 @@
 
 ## Verifying Official Releases
 
-All official Purru binaries (`Purru-x86_64.AppImage`, `purru-x86_64.rpm`, `purru-0.1.0-1.x86_64.rpm`, and `purru-linux-x86_64.tar.gz`) are built in CI and published on [GitHub Releases](https://github.com/Joydeep2005Banik/Purru/releases) alongside a `SHA256SUMS.txt` checksum file.
+All official Purru packages (`Purru-x86_64.AppImage`) are built in CI and published on [GitHub Releases](https://github.com/Joydeep2005Banik/Purru/releases) alongside a `SHA256SUMS.txt` checksum file.
 
 To verify a downloaded artifact before installing or running:
 ```bash

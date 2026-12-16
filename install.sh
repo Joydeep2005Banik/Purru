@@ -60,26 +60,26 @@ download_file() {
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
 
-TARBALL="$TMP_DIR/purru-linux-x86_64.tar.gz"
-if [ -n "${PURRU_LOCAL_TARBALL:-}" ]; then
-    cp "$PURRU_LOCAL_TARBALL" "$TARBALL"
+APPIMAGE="$TMP_DIR/Purru-x86_64.AppImage"
+if [ -n "${PURRU_LOCAL_APPIMAGE:-}" ]; then
+    cp "$PURRU_LOCAL_APPIMAGE" "$APPIMAGE"
 else
     if [ "$VERSION" = "latest" ]; then
         BASE_URL="https://github.com/$REPO/releases/latest/download"
     else
         BASE_URL="https://github.com/$REPO/releases/download/$VERSION"
     fi
-    URL="$BASE_URL/purru-linux-x86_64.tar.gz"
+    URL="$BASE_URL/Purru-x86_64.AppImage"
     SUMS_URL="$BASE_URL/SHA256SUMS.txt"
     SUMS_FILE="$TMP_DIR/SHA256SUMS.txt"
 
     echo "Downloading Purru from $URL ..."
-    download_file "$URL" "$TARBALL"
+    download_file "$URL" "$APPIMAGE"
     download_file "$SUMS_URL" "$SUMS_FILE"
 
-    EXPECTED_LINE="$(grep -E '^[0-9a-fA-F]{64}[[:space:]]+\*?purru-linux-x86_64\.tar\.gz$' "$SUMS_FILE" | head -n 1 || true)"
+    EXPECTED_LINE="$(grep -E '^[0-9a-fA-F]{64}[[:space:]]+\*?Purru-x86_64\.AppImage$' "$SUMS_FILE" | head -n 1 || true)"
     if [ -z "$EXPECTED_LINE" ]; then
-        echo "Error: checksum for purru-linux-x86_64.tar.gz not found in SHA256SUMS.txt." >&2
+        echo "Error: checksum for Purru-x86_64.AppImage not found in SHA256SUMS.txt." >&2
         exit 1
     fi
     printf '%s\n' "$EXPECTED_LINE" > "$TMP_DIR/purru.sha256"
@@ -95,13 +95,11 @@ else
     fi
 fi
 
-tar -xzf "$TARBALL" -C "$TMP_DIR"
-SRC="$TMP_DIR/purru-linux-x86_64"
+chmod +x "$APPIMAGE"
+(cd "$TMP_DIR" && "$APPIMAGE" --appimage-extract >/dev/null)
+SRC="$TMP_DIR/squashfs-root"
 
-mkdir -p "$BIN_DIR" "$APP_DIR" \
-    "$ICON_DIR/64x64/apps" \
-    "$ICON_DIR/128x128/apps" \
-    "$ICON_DIR/256x256/apps"
+mkdir -p "$BIN_DIR" "$APP_DIR" "$ICON_DIR/256x256/apps"
 
 awk -v bin="$BIN_DIR/purru" '
     $0 == "Exec=purru" {
@@ -113,13 +111,11 @@ awk -v bin="$BIN_DIR/purru" '
         next
     }
     { print }
-' "$SRC/purru.desktop" > "$TMP_DIR/purru.desktop"
+' "$SRC/usr/share/applications/purru.desktop" > "$TMP_DIR/purru.desktop"
 
-install -m755 "$SRC/purru" "$BIN_DIR/purru"
+install -m755 "$SRC/usr/bin/purru" "$BIN_DIR/purru"
 install -m644 "$TMP_DIR/purru.desktop" "$APP_DIR/purru.desktop"
-install -m644 "$SRC/icons/purru_64.png" "$ICON_DIR/64x64/apps/purru.png"
-install -m644 "$SRC/icons/purru_128.png" "$ICON_DIR/128x128/apps/purru.png"
-install -m644 "$SRC/icons/purru_256.png" "$ICON_DIR/256x256/apps/purru.png"
+install -m644 "$SRC/usr/share/icons/hicolor/256x256/apps/purru.png" "$ICON_DIR/256x256/apps/purru.png"
 
 if command -v update-desktop-database >/dev/null 2>&1; then
     update-desktop-database "$APP_DIR" >/dev/null 2>&1 || true

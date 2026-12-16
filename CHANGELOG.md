@@ -17,7 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Revamped `README.md` into a product-focused landing page with hero preview, symmetrical **Behaviors** showcase, release download table, quick-jump links, and documentation links.
 - Replaced ASCII architecture and state-machine diagrams in `README.md`, `docs/ARCHITECTURE.md`, and `docs/SYSTEM_DESIGN.md` with native Mermaid diagrams.
-- Updated `.github/workflows/release.yml` to attach curated `CHANGELOG.md` release notes alongside categorized GitHub release notes.
+- Updated `.github/workflows/release.yml` to attach curated `CHANGELOG.md` release notes alongside categorized GitHub release notes and ship a single universal `Purru-x86_64.AppImage` Linux package (with `install.sh` extracting directly from the AppImage).
 
 ### Fixed
 - Trimmed the initial 1.0s notification toast from `docs/images/behavior-run.webp`.
