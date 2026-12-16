@@ -407,13 +407,14 @@ img {
 }
 
 .stage-screen--wide {
-  min-block-size: 240px;
-  padding-block: 1.5rem 0.85rem;
+  min-block-size: 250px;
+  padding-block: 1.5rem 1rem;
 }
 
 .stage-screen--wide img {
-  width: min(100%, 440px);
-  max-block-size: 200px;
+  width: auto;
+  max-width: min(100%, 460px);
+  max-block-size: 210px;
   object-fit: contain;
 }
 
@@ -488,7 +489,7 @@ img {
   color: var(--accent-ink);
 }
 
-#behaviors .stage-caption {
+.stage-card--wide .stage-caption {
   margin-block: 0.75rem 0.65rem;
 }
 
