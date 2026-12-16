@@ -28,3 +28,9 @@ venv/
 *.swp
 .DS_Store
 
+# Website / Vercel local environment
+.env
+.env.*
+.vercel/
+node_modules/
+
