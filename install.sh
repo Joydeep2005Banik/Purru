@@ -103,8 +103,20 @@ mkdir -p "$BIN_DIR" "$APP_DIR" \
     "$ICON_DIR/128x128/apps" \
     "$ICON_DIR/256x256/apps"
 
+awk -v bin="$BIN_DIR/purru" '
+    $0 == "Exec=purru" {
+        if (index(bin, " ") > 0) {
+            printf "Exec=\"%s\"\n", bin
+        } else {
+            printf "Exec=%s\n", bin
+        }
+        next
+    }
+    { print }
+' "$SRC/purru.desktop" > "$TMP_DIR/purru.desktop"
+
 install -m755 "$SRC/purru" "$BIN_DIR/purru"
-install -m644 "$SRC/purru.desktop" "$APP_DIR/purru.desktop"
+install -m644 "$TMP_DIR/purru.desktop" "$APP_DIR/purru.desktop"
 install -m644 "$SRC/icons/purru_64.png" "$ICON_DIR/64x64/apps/purru.png"
 install -m644 "$SRC/icons/purru_128.png" "$ICON_DIR/128x128/apps/purru.png"
 install -m644 "$SRC/icons/purru_256.png" "$ICON_DIR/256x256/apps/purru.png"
@@ -118,11 +130,13 @@ fi
 
 echo "Purru installed to $BIN_DIR/purru"
 case ":$PATH:" in
-    *":$BIN_DIR:"*) ;;
+    *":$BIN_DIR:"*)
+        echo "Run 'purru' in your terminal or launch 'Purru' from your desktop app menu."
+        ;;
     *)
-        echo "Note: Add $BIN_DIR to your PATH to run 'purru' directly from any terminal:"
+        echo "Note: $BIN_DIR is not currently in your PATH."
+        echo "Run \"$BIN_DIR/purru\" now, launch 'Purru' from your desktop app menu, or add $BIN_DIR to PATH:"
         echo "  export PATH=\"$BIN_DIR:\$PATH\""
         ;;
 esac
-echo "Run 'purru' in your terminal or launch 'Purru' from your desktop app menu."
 
