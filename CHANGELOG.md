@@ -13,11 +13,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Repository license and governance files (`LICENSE`, `CODE_OF_CONDUCT.md`, `PRIVACY.md`, `SECURITY.md`).
 - Standardized GitHub YAML Issue Forms (`.github/ISSUE_TEMPLATE/`), pull request template (`.github/pull_request_template.md`), and automated GitHub release notes config (`.github/release.yml`).
 - Animated WebP hero demo and 7 per-behavior WebP showcase clips under `docs/images/`.
+- Zero-dependency static landing page (`website/`) deployed at [purru-desktop.vercel.app](https://purru-desktop.vercel.app/) with interactive behavior tabs, Light/Dark themes, Help/Privacy pages, and live GitHub Releases + Abacus visitor stats.
 
 ### Changed
-- Revamped `README.md` into a product-focused landing page with hero preview, symmetrical **Behaviors** showcase, release download table, quick-jump links, and documentation links.
+- Revamped `README.md` into a product-focused landing page with hero preview, symmetrical **Behaviors** showcase, release download table, quick-jump links, live website link, and documentation links.
 - Replaced ASCII architecture and state-machine diagrams in `README.md`, `docs/ARCHITECTURE.md`, and `docs/SYSTEM_DESIGN.md` with native Mermaid diagrams.
 - Updated `.github/workflows/release.yml` to attach curated `CHANGELOG.md` release notes alongside categorized GitHub release notes and ship a single universal `Purru-x86_64.AppImage` Linux package (with `install.sh` extracting directly from the AppImage).
+- Updated `.github/workflows/ci.yml` to skip Rust CI runs on `website/**`-only changes and hardened `.gitignore` for local `.env*`/`.vercel/` files.
 
 ### Fixed
 - Trimmed the initial 1.0s notification toast from `docs/images/behavior-run.webp`.

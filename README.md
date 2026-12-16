@@ -12,11 +12,12 @@
 
 A lightweight 2D pixel-art companion that walks, naps, and plays along the bottom edge of your screen while you work.
 
+[![Website](https://img.shields.io/badge/website-purru--desktop.vercel.app-E8833A?style=flat-square)](https://purru-desktop.vercel.app/)
 [![Latest Release](https://img.shields.io/badge/release-v0.1.0-orange?style=flat-square)](https://github.com/Joydeep2005Banik/Purru/releases/tag/v0.1.0)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 [![Platforms](https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%26%20macOS%20planned-lightgrey?style=flat-square)](#download)
 
-[What It Does](#what-it-does) · [Behaviors](#behaviors) · [What's New](#whats-new-in-v010) · [Download](#download) · [How It Works](#how-it-works) · [Architecture](#architecture--system-design) · [Roadmap](#roadmap)
+[Website](https://purru-desktop.vercel.app/) · [What It Does](#what-it-does) · [Behaviors](#behaviors) · [What's New](#whats-new-in-v010) · [Download](#download) · [How It Works](#how-it-works) · [Architecture](#architecture--system-design) · [Roadmap](#roadmap)
 
 </div>
 
