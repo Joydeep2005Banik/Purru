@@ -14,9 +14,9 @@ A lightweight 2D pixel-art companion that walks, naps, and plays along the botto
 
 [![Latest Release](https://img.shields.io/badge/release-v0.1.0-orange?style=flat-square)](https://github.com/Joydeep2005Banik/Purru/releases/tag/v0.1.0)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
-[![Platforms](https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%26%20macOS%20planned-lightgrey?style=flat-square)](#download--releases)
+[![Platforms](https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%26%20macOS%20planned-lightgrey?style=flat-square)](#download)
 
-[What It Does](#what-it-does) · [Behaviors](#behaviors) · [What's New](#whats-new-in-v010) · [Downloads](#download--releases) · [How It Works](#how-it-works) · [Architecture](#architecture--system-design) · [Roadmap](#roadmap)
+[What It Does](#what-it-does) · [Behaviors](#behaviors) · [What's New](#whats-new-in-v010) · [Download](#download) · [How It Works](#how-it-works) · [Architecture](#architecture--system-design) · [Roadmap](#roadmap)
 
 </div>
 
@@ -87,38 +87,19 @@ See **[CHANGELOG.md](CHANGELOG.md)** or visit the **[v0.1.0 GitHub Release](http
 
 ---
 
-## Download & Releases
+## Download
 
-**`v0.1.0`** is the **Latest & Stable** release on **[GitHub Releases](https://github.com/Joydeep2005Banik/Purru/releases/latest)** — one universal setup works across any `x86_64` Linux distribution (Fedora, Ubuntu, Debian, Mint, Arch, openSUSE, etc.).
-
-### Option 1 — Universal One-Liner (Any Linux Distro)
+| | |
+| :--- | :--- |
+| **Linux** (x86_64) | The one-line installer below, or the [AppImage](https://github.com/Joydeep2005Banik/Purru/releases/latest/download/Purru-x86_64.AppImage). [Install guide](docs/GUIDE.md) |
+| **Windows** | Planned |
+| **macOS** | Planned |
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Joydeep2005Banik/Purru/main/install.sh | sh
 ```
 
-Automatically verifies `SHA256SUMS.txt`, installs `purru` to `~/.local/bin` (no `sudo`), and adds the desktop app menu entry. *(To uninstall later, run `curl -fsSL https://raw.githubusercontent.com/Joydeep2005Banik/Purru/main/install.sh | sh -s -- --uninstall`.)*
-
-### Option 2 — Single Universal Package (Any Linux Distro, No Install)
-
-Download **[`Purru-x86_64.AppImage`](https://github.com/Joydeep2005Banik/Purru/releases/latest/download/Purru-x86_64.AppImage)** and double-click it (after allowing execution in file properties), or run `chmod +x Purru-x86_64.AppImage && ./Purru-x86_64.AppImage`.
-
-| Platform | Download / Method | Status |
-| :--- | :--- | :--- |
-| **Linux (`x86_64` — All Distros)** | [`Purru-x86_64.AppImage`](https://github.com/Joydeep2005Banik/Purru/releases/latest/download/Purru-x86_64.AppImage) or `install.sh` one-liner above | **`v0.1.0` Available** |
-| **Windows** | — | Planned (see [ROADMAP.md](ROADMAP.md)) |
-| **macOS** | — | Planned (see [ROADMAP.md](ROADMAP.md)) |
-
-<details>
-<summary>Alternative Linux Packages (<code>.rpm</code> &amp; <code>.tar.gz</code>)</summary>
-
-- **Fedora / RHEL (`.rpm` via `dnf`):**
-  ```bash
-  sudo dnf install https://github.com/Joydeep2005Banik/Purru/releases/latest/download/purru-x86_64.rpm
-  ```
-- **Manual Tarball & Checksums:** Download [`purru-linux-x86_64.tar.gz`](https://github.com/Joydeep2005Banik/Purru/releases/latest/download/purru-linux-x86_64.tar.gz) and [`SHA256SUMS.txt`](https://github.com/Joydeep2005Banik/Purru/releases/latest/download/SHA256SUMS.txt) from the **[v0.1.0 Release](https://github.com/Joydeep2005Banik/Purru/releases/tag/v0.1.0)**.
-
-</details>
+Every release lists the SHA-256 of each file in [`SHA256SUMS.txt`](https://github.com/Joydeep2005Banik/Purru/releases/latest/download/SHA256SUMS.txt), and the Linux installer checks it for you.
 
 ---
 
