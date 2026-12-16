@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Purru — A cozy pixel cat for your desktop</title>
+  <meta name="description" content="Purru is a free, open-source, ultra-lightweight pixel-art cat that walks, naps, and plays along the bottom edge of your screen while you work." />
+  <meta name="color-scheme" content="light" />
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("purru-theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        document.querySelector('meta[name="color-scheme"]').content = savedTheme;
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="icon" type="image/png" href="assets/purru-icon-64.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand" aria-current="page">
+        <img src="assets/purru-icon-256.png" alt="" class="pixel-art" width="34" height="34" />
+        <span>Purru</span>
+      </a>
+
+      <div class="nav-actions">
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="#download">Download</a></li>
+            <li><a href="#behaviors">Behaviors</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="help.html">Help</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+          </ul>
+        </nav>
+
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Switch to dark mode">
+          <span class="icon-moon" aria-hidden="true">🌙 Dark</span>
+          <span class="icon-sun" aria-hidden="true">☀️ Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">
+            <span id="hero-version">v0.1.0</span>
+            <span aria-hidden="true">·</span>
+            <span>Free &amp; Open Source</span>
+          </p>
+          <h1>A cozy pixel cat for your desktop.</h1>
+          <p class="hero-lead">
+            Purru strolls, stretches, and curls up for naps right along the bottom edge of your screen. Clicks and typing pass straight through, so it keeps you company without ever getting in your way.
+          </p>
+          <div class="cta-row">
+            <a href="#download" class="btn btn-primary">Download for Linux</a>
+            <a href="#behaviors" class="btn btn-secondary">See Behaviors</a>
+          </div>
+        </div>
+
+        <section id="behaviors" class="stage-card" aria-labelledby="behaviors-heading">
+          <h2 id="behaviors-heading" class="visually-hidden">Interactive Cat Behaviors</h2>
+          <div id="behavior-panel" class="stage-screen" role="tabpanel" aria-labelledby="tab-full">
+            <span id="cat-bubble" class="speech-bubble" aria-hidden="true">prrr...</span>
+            <button type="button" id="cat-trigger" class="cat-trigger" aria-label="Pet Purru to see a cozy reaction">
+              <img id="behavior-preview" class="pixel-art" src="assets/purru-demo.webp" alt="Purru walking, hopping, and resting along the bottom screen border" width="340" height="165" />
+            </button>
+          </div>
+
+          <div class="stage-caption">
+            <span id="behavior-caption">Full autonomous cycle along the bottom border</span>
+            <span class="stage-hint">Click Purru!</span>
+          </div>
+
+          <div class="tablist" role="tablist" aria-label="Choose a cat behavior preview">
+            <button type="button" id="tab-full" class="tab-btn" role="tab" aria-selected="true" tabindex="0"
+              data-src="assets/purru-demo.webp"
+              data-alt="Purru walking, hopping, and resting along the bottom screen border"
+              data-caption="Full autonomous cycle along the bottom border">Full Loop</button>
+            <button type="button" id="tab-walk" class="tab-btn" role="tab" aria-selected="false" tabindex="-1"
+              data-src="assets/behavior-walk.webp"
+              data-alt="Purru strolling calmly along the taskbar"
+              data-caption="Walking calmly back and forth">Walk</button>
+            <button type="button" id="tab-run" class="tab-btn" role="tab" aria-selected="false" tabindex="-1"
+              data-src="assets/behavior-run.webp"
+              data-alt="Purru breaking into a playful sprint"
+              data-caption="Occasional desktop zoomies">Run</button>
+            <button type="button" id="tab-stretch" class="tab-btn" role="tab" aria-selected="false" tabindex="-1"
+              data-src="assets/behavior-stretch.webp"
+              data-alt="Purru arching its back for a big stretch"
+              data-caption="Big cat stretch after resting">Stretch</button>
+            <button type="button" id="tab-play" class="tab-btn" role="tab" aria-selected="false" tabindex="-1"
+              data-src="assets/behavior-play.webp"
+              data-alt="Purru sitting and batting forward playfully"
+              data-caption="Playful paw swipe">Play</button>
+            <button type="button" id="tab-jump" class="tab-btn" role="tab" aria-selected="false" tabindex="-1"
+              data-src="assets/behavior-jump.webp"
+              data-alt="Purru hopping into the air and landing smoothly"
+              data-caption="Happy little hop">Jump</button>
+            <button type="button" id="tab-sit" class="tab-btn" role="tab" aria-selected="false" tabindex="-1"
+              data-src="assets/behavior-sit.webp"
+              data-alt="Purru sitting and wagging its tail"
+              data-caption="Sitting and wagging its tail">Sit</button>
+            <button type="button" id="tab-stand" class="tab-btn" role="tab" aria-selected="false" tabindex="-1"
+              data-src="assets/behavior-stand.webp"
+              data-alt="Purru standing alertly and blinking"
+              data-caption="Standing alert and blinking">Stand</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="download" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Download Purru</h2>
+          <p>Pick your operating system. Linux runs out of the box with a single installer or portable AppImage.</p>
+        </div>
+
+        <div class="os-grid">
+          <article class="os-card os-card--featured">
+            <div class="pixel-ears" aria-hidden="true">
+              <span class="pixel-ear"></span>
+              <span class="pixel-ear"></span>
+            </div>
+            <div class="os-card-head">
+              <h3>Linux (x86_64)</h3>
+              <span class="status-pill status-pill--ready">Available Now</span>
+            </div>
+
+            <p class="os-subhead">Quick Terminal Install</p>
+            <div class="cmd-box">
+              <code id="install-cmd">curl -fsSL https://raw.githubusercontent.com/Joydeep2005Banik/Purru/main/install.sh | sh</code>
+              <button type="button" id="copy-install-btn" class="copy-btn">Copy</button>
+            </div>
+            <span id="copy-status" class="visually-hidden" aria-live="polite"></span>
+            <p class="note-small">Works on Ubuntu, Fedora, Arch, Linux Mint &amp; more — no admin password needed.</p>
+
+            <p class="os-subhead">Direct Single-File Download</p>
+            <div class="appimage-row">
+              <a href="https://github.com/Joydeep2005Banik/Purru/releases/latest/download/Purru-x86_64.AppImage" class="btn btn-primary">
+                Download AppImage
+              </a>
+            </div>
+            <p class="note-small">
+              Run anytime with <code class="inline-code">chmod +x Purru-x86_64.AppImage &amp;&amp; ./Purru-x86_64.AppImage</code>
+            </p>
+          </article>
+
+          <article class="os-card">
+            <div class="os-card-head">
+              <h3>Windows</h3>
+              <span class="status-pill">Planned</span>
+            </div>
+            <p class="note-small">Not yet available — Windows support is planned for an upcoming release.</p>
+            <p class="note-small">
+              <a href="https://github.com/Joydeep2005Banik/Purru/blob/main/ROADMAP.md" class="text-link">Follow Windows progress on GitHub →</a>
+            </p>
+          </article>
+
+          <article class="os-card">
+            <div class="os-card-head">
+              <h3>macOS</h3>
+              <span class="status-pill">Planned</span>
+            </div>
+            <p class="note-small">Not yet available — macOS support is planned for an upcoming release.</p>
+            <p class="note-small">
+              <a href="https://github.com/Joydeep2005Banik/Purru/blob/main/ROADMAP.md" class="text-link">Follow macOS progress on GitHub →</a>
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Built to stay cozy and out of your way</h2>
+          <p>Lightweight enough to leave open during deep work, calls, or coding sessions.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="card">
+            <h3>Lives on your screen</h3>
+            <p>Purru stays anchored to your bottom screen border and passes every click and keystroke right through.</p>
+          </article>
+          <article class="card">
+            <h3>100% Private</h3>
+            <p>No accounts, no telemetry, no analytics, and zero background internet access inside the app.</p>
+          </article>
+          <article class="card">
+            <h3>Open Source (MIT)</h3>
+            <p>Every line is open to read, inspect, and extend with new cat coats and animations on GitHub.</p>
+          </article>
+          <article class="card">
+            <h3>Completely Free</h3>
+            <p>No ads, no paywalls, and no bloated browser runtime — just a tiny native companion.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>How It Works</h2>
+          <p>From download to a sleepy desktop cat in under a minute.</p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="card">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Install or download</h3>
+            <p>Paste the one-line installer in your terminal, or download the single portable AppImage file.</p>
+          </li>
+          <li class="card">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Purru settles in</h3>
+            <p>Launch Purru from your app menu or terminal. It stays grounded at the bottom edge while you work.</p>
+          </li>
+          <li class="card">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Manage from the tray</h3>
+            <p>Click Purru's tray icon anytime to start a nap, resize the cat, switch coats, or quit cleanly.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="stats" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Purru in Numbers</h2>
+          <p>Live community stats fetched directly from GitHub Releases and a privacy-friendly page counter.</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <p class="stat-label">Total Visitors</p>
+            <p id="stat-visitors" class="stat-value">—</p>
+            <p id="stat-visitors-note" class="stat-meta">Loading visitor count...</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Total Downloads</p>
+            <p id="stat-downloads" class="stat-value">—</p>
+            <p id="stat-downloads-note" class="stat-meta">Across all GitHub release assets</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Last Update</p>
+            <p id="stat-updated" class="stat-value">v0.1.0</p>
+            <p id="stat-updated-note" class="stat-meta">Latest release date</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/purru-icon-64.png" alt="" class="pixel-art" width="24" height="24" />
+        <span>Purru · Free &amp; Open Source Desktop Companion</span>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="https://github.com/Joydeep2005Banik/Purru">Source Code on GitHub</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="help.html">Help</a></li>
+          <li><a href="https://github.com/Joydeep2005Banik/Purru/blob/main/CHANGELOG.md">Changelog</a></li>
+          <li><a href="https://github.com/Joydeep2005Banik/Purru/blob/main/LICENSE">MIT License</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
+

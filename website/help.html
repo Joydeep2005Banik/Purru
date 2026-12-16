@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Help &amp; Setup Guide | Purru</title>
+  <meta name="description" content="How to install, launch, control, and uninstall Purru on Linux." />
+  <meta name="color-scheme" content="light" />
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("purru-theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        document.querySelector('meta[name="color-scheme"]').content = savedTheme;
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="icon" type="image/png" href="assets/purru-icon-64.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand">
+        <img src="assets/purru-icon-256.png" alt="" class="pixel-art" width="34" height="34" />
+        <span>Purru</span>
+      </a>
+
+      <div class="nav-actions">
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="index.html#download">Download</a></li>
+            <li><a href="index.html#behaviors">Behaviors</a></li>
+            <li><a href="index.html#how-it-works">How It Works</a></li>
+            <li><a href="help.html" aria-current="page">Help</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+          </ul>
+        </nav>
+
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Switch to dark mode">
+          <span class="icon-moon" aria-hidden="true">🌙 Dark</span>
+          <span class="icon-sun" aria-hidden="true">☀️ Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1" class="prose-page">
+    <div class="container">
+      <div class="prose-header">
+        <h1>Help &amp; Setup Guide</h1>
+        <p>Everything you need to install, customize, or remove Purru on your Linux desktop.</p>
+      </div>
+
+      <div class="prose-stack">
+        <section class="card">
+          <h2>Installing Purru on Linux</h2>
+          <p><strong>Option A — One-line installer (recommended):</strong></p>
+          <div class="cmd-box">
+            <code id="install-cmd">curl -fsSL https://raw.githubusercontent.com/Joydeep2005Banik/Purru/main/install.sh | sh</code>
+            <button type="button" id="copy-install-btn" class="copy-btn">Copy</button>
+          </div>
+          <span id="copy-status" class="visually-hidden" aria-live="polite"></span>
+          <ul>
+            <li>Verifies the official <code class="inline-code">SHA256SUMS.txt</code> checksum automatically.</li>
+            <li>Installs Purru cleanly into <code class="inline-code">~/.local/bin/purru</code> and adds a desktop launcher without <code class="inline-code">sudo</code>.</li>
+            <li>Works even without FUSE installed, making it effortless on Ubuntu 22.04+, Debian, Fedora, Arch, and Mint.</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2>Running the Portable AppImage Directly</h2>
+          <p>Prefer not to install anything? Download <a href="https://github.com/Joydeep2005Banik/Purru/releases/latest/download/Purru-x86_64.AppImage" class="text-link">Purru-x86_64.AppImage</a> and run:</p>
+          <div class="cmd-box">
+            <code>chmod +x Purru-x86_64.AppImage &amp;&amp; ./Purru-x86_64.AppImage</code>
+          </div>
+          <p class="note-small">
+            On newer Ubuntu or Debian versions, running AppImages directly may require <code class="inline-code">sudo apt install libfuse2</code> (or <code class="inline-code">libfuse2t64</code>). The one-line installer above skips this requirement.
+          </p>
+        </section>
+
+        <section class="card">
+          <h2>System Tray Controls</h2>
+          <p>Because Purru lets mouse clicks pass straight through the cat so you can work uninterrupted, controls live in your desktop system tray icon:</p>
+          <ul>
+            <li><strong>Nap (Sleep) / Wake Up:</strong> Gently puts Purru down for a nap or wakes it back up.</li>
+            <li><strong>Size:</strong> Switch size live between <code class="inline-code">0.75x</code>, <code class="inline-code">1.0x</code>, <code class="inline-code">1.25x</code>, and <code class="inline-code">1.5x</code>.</li>
+            <li><strong>Coat:</strong> Switch between the built-in Mochi (Orange Tabby) coat and any custom coats placed in <code class="inline-code">~/.local/share/purru/pets</code>.</li>
+            <li><strong>Quit Purru:</strong> Stops Purru cleanly (you can also run <code class="inline-code">purru --quit</code> in a terminal).</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2>Useful Terminal Options</h2>
+          <ul>
+            <li><code class="inline-code">purru --anchor workarea</code> — Rest on top of your taskbar instead of overlapping the absolute screen bottom.</li>
+            <li><code class="inline-code">purru --scale 1.25</code> — Start Purru slightly larger (<code class="inline-code">0.5</code> to <code class="inline-code">4.0</code>).</li>
+            <li><code class="inline-code">purru --quit</code> — Cleanly stop a running Purru instance.</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2>Uninstalling</h2>
+          <ul>
+            <li><strong>If installed via the one-line installer:</strong> Run <code class="inline-code">curl -fsSL https://raw.githubusercontent.com/Joydeep2005Banik/Purru/main/install.sh | sh -s -- --uninstall</code> after quitting Purru.</li>
+            <li><strong>If using the portable AppImage:</strong> Quit Purru and delete <code class="inline-code">Purru-x86_64.AppImage</code>.</li>
+          </ul>
+          <p class="note-small">
+            Still stuck? Open a question on <a href="https://github.com/Joydeep2005Banik/Purru/issues/new/choose" class="text-link">GitHub Issues</a>.
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/purru-icon-64.png" alt="" class="pixel-art" width="24" height="24" />
+        <span>Purru · Free &amp; Open Source Desktop Companion</span>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="https://github.com/Joydeep2005Banik/Purru">Source Code on GitHub</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="help.html">Help</a></li>
+          <li><a href="https://github.com/Joydeep2005Banik/Purru/blob/main/CHANGELOG.md">Changelog</a></li>
+          <li><a href="https://github.com/Joydeep2005Banik/Purru/blob/main/LICENSE">MIT License</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
+
