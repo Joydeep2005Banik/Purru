@@ -2,11 +2,14 @@
   "use strict";
 
   const THEME_KEY = "purru-theme";
-  const VISIT_KEY = "purru-visit-counted";
-  const VISIT_CACHE_KEY = "purru-visit-count";
+  const VISIT_KEY = "purru_visit_counted";
+  const VISIT_CACHE_KEY = "purru_visit_count";
   const GITHUB_RELEASES_URL = "https://api.github.com/repos/Joydeep2005Banik/Purru/releases";
   const GITHUB_MAIN_COMMIT_URL = "https://api.github.com/repos/Joydeep2005Banik/Purru/commits/main";
-  const COUNTER_BASE_URL = "https://api.counterapi.dev/v1/purru-desktop-cat/visits";
+  const ABACUS_NAMESPACE = "purru-desktop.vercel.app";
+  const ABACUS_KEY = "visits";
+  const ABACUS_HIT_URL = "https://abacus.jasoncameron.dev/hit/" + ABACUS_NAMESPACE + "/" + ABACUS_KEY;
+  const ABACUS_GET_URL = "https://abacus.jasoncameron.dev/get/" + ABACUS_NAMESPACE + "/" + ABACUS_KEY;
 
   const metaScheme = document.querySelector('meta[name="color-scheme"]');
   const themeBtn = document.getElementById("theme-toggle");
@@ -214,20 +217,20 @@
     }
 
     if (alreadyCounted && cachedCount !== null && /^\d+$/.test(cachedCount)) {
-      statVisitors.textContent = numFmt.format(Number(cachedCount));
-      statVisitorsNote.textContent = "Unique session visits";
+      statVisitors.textContent = Number(cachedCount).toLocaleString();
+      statVisitorsNote.textContent = "Unique sessions tracked";
     }
 
-    const endpoint = alreadyCounted ? COUNTER_BASE_URL : COUNTER_BASE_URL + "/up";
+    const endpoint = alreadyCounted ? ABACUS_GET_URL : ABACUS_HIT_URL;
     try {
       const res = await fetch(endpoint, { method: "GET" });
       if (!res.ok) throw new Error("Counter request failed");
       const data = await res.json();
-      const count = Number(data && (data.count ?? data.value ?? data.Count));
+      const count = Number(data && data.value);
       if (!Number.isFinite(count)) throw new Error("Invalid counter payload");
 
-      statVisitors.textContent = numFmt.format(count);
-      statVisitorsNote.textContent = "Privacy-friendly visit counter";
+      statVisitors.textContent = count.toLocaleString();
+      statVisitorsNote.textContent = "Unique sessions tracked";
       try {
         sessionStorage.setItem(VISIT_KEY, "1");
         sessionStorage.setItem(VISIT_CACHE_KEY, String(count));
