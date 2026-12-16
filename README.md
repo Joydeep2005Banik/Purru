@@ -89,15 +89,34 @@ See **[CHANGELOG.md](CHANGELOG.md)** or visit the **[v0.1.0 GitHub Release](http
 
 ## Download & Releases
 
-**`v0.1.0`** is the **Latest & Stable** release on **[GitHub Releases](https://github.com/Joydeep2005Banik/Purru/releases/latest)**.
+**`v0.1.0`** is the **Latest & Stable** release on **[GitHub Releases](https://github.com/Joydeep2005Banik/Purru/releases/latest)** (checksums: [`SHA256SUMS.txt`](https://github.com/Joydeep2005Banik/Purru/releases/latest/download/SHA256SUMS.txt)).
 
-| Platform | Package / Format | Download & Quick Install |
+| Platform / Distro | Direct Download Package | Install Type |
 | :--- | :--- | :--- |
-| **Linux (Fedora / RHEL)** | `.rpm` ([`purru-x86_64.rpm`](https://github.com/Joydeep2005Banik/Purru/releases/latest/download/purru-x86_64.rpm)) | `sudo dnf install https://github.com/Joydeep2005Banik/Purru/releases/latest/download/purru-x86_64.rpm` |
-| **Linux (Any Distro)** | Portable `AppImage` ([`Purru-x86_64.AppImage`](https://github.com/Joydeep2005Banik/Purru/releases/latest/download/Purru-x86_64.AppImage)) | `chmod +x Purru-x86_64.AppImage && ./Purru-x86_64.AppImage` |
-| **Linux (User-Local)** | Tarball + [`install.sh`](install.sh) ([`purru-linux-x86_64.tar.gz`](https://github.com/Joydeep2005Banik/Purru/releases/latest/download/purru-linux-x86_64.tar.gz)) | `curl -fsSL https://raw.githubusercontent.com/Joydeep2005Banik/Purru/main/install.sh \| sh` |
-| **Windows** | `.exe` / `.msi` | *Planned (see [ROADMAP.md](ROADMAP.md))* |
-| **macOS** | `.app` / `.dmg` | *Planned (see [ROADMAP.md](ROADMAP.md))* |
+| **Fedora / RHEL / openSUSE** (`rpm`-based) | [`purru-x86_64.rpm`](https://github.com/Joydeep2005Banik/Purru/releases/latest/download/purru-x86_64.rpm) | System-wide (`/usr/bin/purru` + App Menu) |
+| **Ubuntu / Debian / Linux Mint / Pop!_OS** (`deb`-based, no `.deb` yet) | [`purru-linux-x86_64.tar.gz`](https://github.com/Joydeep2005Banik/Purru/releases/latest/download/purru-linux-x86_64.tar.gz) + [`install.sh`](install.sh)<br />or [`Purru-x86_64.AppImage`](https://github.com/Joydeep2005Banik/Purru/releases/latest/download/Purru-x86_64.AppImage) | User-local (`~/.local` + App Menu) or portable single file |
+| **Arch / Manjaro / Other Linux Distros** | [`Purru-x86_64.AppImage`](https://github.com/Joydeep2005Banik/Purru/releases/latest/download/Purru-x86_64.AppImage)<br />or [`purru-linux-x86_64.tar.gz`](https://github.com/Joydeep2005Banik/Purru/releases/latest/download/purru-linux-x86_64.tar.gz) + [`install.sh`](install.sh) | Portable single file or rootless `~/.local` install + App Menu |
+| **Windows** | — | Planned (see [ROADMAP.md](ROADMAP.md)) |
+| **macOS** | — | Planned (see [ROADMAP.md](ROADMAP.md)) |
+
+### Terminal Quick-Install
+
+**Fedora / RHEL (`.rpm` via `dnf`):**
+```bash
+sudo dnf install https://github.com/Joydeep2005Banik/Purru/releases/latest/download/purru-x86_64.rpm
+```
+
+**Ubuntu / Debian / Linux Mint & Arch — User-Local Install (`~/.local` + App Menu):**
+```bash
+curl -fsSL https://raw.githubusercontent.com/Joydeep2005Banik/Purru/main/install.sh | sh
+```
+*(Verifies `SHA256SUMS.txt` automatically and installs to `~/.local/bin/purru`.)*
+
+**Ubuntu / Debian / Arch / Any Linux — Portable `AppImage` (No Install):**
+```bash
+curl -fLO https://github.com/Joydeep2005Banik/Purru/releases/latest/download/Purru-x86_64.AppImage && chmod +x Purru-x86_64.AppImage && ./Purru-x86_64.AppImage
+```
+*(Note: Newer Ubuntu/Debian releases may require `sudo apt install libfuse2` or `libfuse2t64` to run AppImages.)*
 
 ---
 
