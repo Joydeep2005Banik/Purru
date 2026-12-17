@@ -34,3 +34,9 @@ venv/
 .vercel/
 node_modules/
 
+# Trailer build artifacts & video files
+.trailer-build/
+raw-demo.mp4
+purru-trailer.mp4
+purru-launch-trailer.mp4
+
