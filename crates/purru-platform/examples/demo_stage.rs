@@ -1,5 +1,7 @@
 use purru_core::{Facing, PetEngine, PetManifest, SpriteAtlas};
-use purru_platform::{create_overlay, AnchorMode, OverlayConfig, OverlayEvent, WakeupSignal};
+use purru_platform::{create_overlay, AnchorMode, OverlayConfig, OverlayEvent};
+#[cfg(target_os = "linux")]
+use purru_platform::WakeupSignal;
 use std::io::{self, BufRead};
 use std::path::Path;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -79,6 +81,7 @@ fn main() {
 
     let init_w = ((manifest.meta.cell_width as f32) * scale).round().max(16.0) as u32;
     let init_h = ((manifest.meta.cell_height as f32) * scale).round().max(16.0) as u32;
+    #[cfg(target_os = "linux")]
     let wakeup = WakeupSignal::new().expect("eventfd");
 
     let mut overlay = create_overlay(OverlayConfig {
@@ -86,6 +89,7 @@ fn main() {
         logical_width: init_w,
         logical_height: init_h,
         namespace: "purru-demo".to_string(),
+        #[cfg(target_os = "linux")]
         wakeup: Some(wakeup.clone()),
     })
     .expect("initialize overlay");
@@ -118,6 +122,7 @@ fn main() {
     );
 
     let (tx, rx) = mpsc::channel::<DemoCmd>();
+    #[cfg(target_os = "linux")]
     let wake_stdin = wakeup.clone();
     std::thread::spawn(move || {
         let stdin = io::stdin();
@@ -128,10 +133,12 @@ fn main() {
             }
             if trimmed.eq_ignore_ascii_case("QUIT") {
                 let _ = tx.send(DemoCmd::Quit);
+                #[cfg(target_os = "linux")]
                 wake_stdin.notify();
                 break;
             } else if let Some(rest) = trimmed.strip_prefix("STATE ") {
                 let _ = tx.send(DemoCmd::State(rest.trim().to_string()));
+                #[cfg(target_os = "linux")]
                 wake_stdin.notify();
             } else if let Some(rest) = trimmed.strip_prefix("FACING ") {
                 let f = match rest.trim().to_ascii_lowercase().as_str() {
@@ -139,10 +146,12 @@ fn main() {
                     _ => Facing::Right,
                 };
                 let _ = tx.send(DemoCmd::Facing(f));
+                #[cfg(target_os = "linux")]
                 wake_stdin.notify();
             }
         }
         let _ = tx.send(DemoCmd::Quit);
+        #[cfg(target_os = "linux")]
         wake_stdin.notify();
     });
 

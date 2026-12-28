@@ -1,11 +1,15 @@
 mod assets;
+mod command;
 #[cfg(target_os = "linux")]
 mod tray;
 
 use assets::CoatRegistry;
 use clap::{Parser, ValueEnum};
+use command::TrayCommand;
 use purru_core::PetEngine;
-use purru_platform::{create_overlay, AnchorMode, OverlayConfig, OverlayEvent, WakeupSignal};
+use purru_platform::{create_overlay, AnchorMode, OverlayConfig, OverlayEvent};
+#[cfg(target_os = "linux")]
+use purru_platform::WakeupSignal;
 use std::path::PathBuf;
 use std::process;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -80,8 +84,12 @@ fn pid_file_path() -> PathBuf {
     if let Some(dir) = std::env::var_os("XDG_RUNTIME_DIR") {
         PathBuf::from(dir).join("purru.pid")
     } else {
-        let uid = rustix::process::getuid().as_raw();
-        std::env::temp_dir().join(format!("purru-{uid}.pid"))
+        #[cfg(target_os = "linux")]
+        let name = format!("purru-{}.pid", rustix::process::getuid().as_raw());
+        // macOS already gives each user a private temp directory.
+        #[cfg(not(target_os = "linux"))]
+        let name = "purru.pid";
+        std::env::temp_dir().join(name)
     }
 }
 
@@ -202,7 +210,7 @@ fn main() {
     while !SHOULD_QUIT.load(Ordering::Relaxed) {
         while let Ok(cmd) = tray_rx.try_recv() {
             match cmd {
-                tray::TrayCommand::ToggleSleep => {
+                TrayCommand::ToggleSleep => {
                     let sleeping = engine.toggle_sleep_or_wake();
                     last_tray_sleeping = sleeping;
                     #[cfg(target_os = "linux")]
@@ -210,13 +218,13 @@ fn main() {
                         th.set_sleeping(sleeping);
                     }
                 }
-                tray::TrayCommand::SetScale(new_scale) => {
+                TrayCommand::SetScale(new_scale) => {
                     cur_scale = new_scale.clamp(0.5, 4.0);
                     engine.set_scale(cur_scale);
                     let (lw, lh) = engine.render_size();
                     let _ = overlay.set_sprite_size(lw, lh);
                 }
-                tray::TrayCommand::SwitchPet(pet_id) => {
+                TrayCommand::SwitchPet(pet_id) => {
                     if let Ok((m, a)) = registry.load(&pet_id) {
                         if engine.swap_pet(m, a, cur_scale).is_ok() {
                             let (lw, lh) = engine.render_size();
@@ -224,7 +232,7 @@ fn main() {
                         }
                     }
                 }
-                tray::TrayCommand::Quit => {
+                TrayCommand::Quit => {
                     SHOULD_QUIT.store(true, Ordering::Relaxed);
                 }
             }
