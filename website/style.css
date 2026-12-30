@@ -119,7 +119,7 @@ img {
   text-decoration: none;
 }
 
-:where(a, button, summary, video, [tabindex]):focus-visible {
+:where(a, button, summary, [tabindex]):focus-visible {
   outline: 3px solid var(--accent-ink);
   outline-offset: 3px;
 }
@@ -414,7 +414,7 @@ img {
   background: var(--stage-bg);
 }
 
-.hero-video {
+.hero-trailer {
   display: block;
   width: 100%;
   height: 100%;

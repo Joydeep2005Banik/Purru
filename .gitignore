@@ -20,7 +20,6 @@ venv/
 *.mp4
 *.mov
 *.mkv
-!website/assets/purru-launch-trailer.mp4
 
 # Editor / OS clutter
 .vscode/

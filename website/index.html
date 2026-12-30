@@ -16,7 +16,7 @@
     } catch (e) {}
   </script>
   <link rel="icon" type="image/png" href="assets/purru-icon-64.png" />
-  <link rel="preload" as="image" href="assets/purru-trailer-poster.webp" fetchpriority="high" type="image/webp" />
+  <link rel="preload" as="image" href="assets/purru-trailer.webp" fetchpriority="high" type="image/webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pixelify+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -73,23 +73,14 @@
 
         <div class="stage-card hero-stage-card">
           <div class="stage-screen stage-screen--video">
-            <video
-              class="hero-video"
-              controls
-              playsinline
-              preload="metadata"
-              width="1920"
-              height="1080"
-              poster="assets/purru-trailer-poster.webp"
-              aria-label="Purru launch trailer"
-            >
-              <source src="assets/purru-launch-trailer.mp4" type="video/mp4" />
-              <track src="assets/purru-trailer.vtt" kind="captions" srclang="en" label="English" />
-              <p>Your browser does not support HTML video. <a href="assets/purru-launch-trailer.mp4">Download the Purru trailer (MP4)</a>.</p>
-            </video>
-          </div>
-          <div class="stage-caption">
-            <span class="stage-hint">0:20 · Sound on</span>
+            <img
+              class="hero-trailer"
+              src="assets/purru-trailer.webp"
+              alt="Purru launch trailer showing click-through overlay, fullscreen visibility, system tray controls, and behaviors"
+              width="720"
+              height="405"
+              fetchpriority="high"
+            />
           </div>
         </div>
       </div>
