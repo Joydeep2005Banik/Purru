@@ -20,6 +20,7 @@ venv/
 *.mp4
 *.mov
 *.mkv
+!website/assets/purru-launch-trailer.mp4
 
 # Editor / OS clutter
 .vscode/
@@ -36,7 +37,7 @@ node_modules/
 
 # Trailer build artifacts & video files
 .trailer-build/
-raw-demo.mp4
-purru-trailer.mp4
-purru-launch-trailer.mp4
+/raw-demo.mp4
+/purru-trailer.mp4
+/purru-launch-trailer.mp4
 
