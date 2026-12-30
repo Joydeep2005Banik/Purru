@@ -6,9 +6,7 @@
 
 *A little pixel cat that roams, naps, and keeps you company along your screen border.*
 
-<p>
-  <img src="docs/images/purru-demo.webp" alt="Purru walking, hopping, and resting along the bottom screen border" width="460" />
-</p>
+https://github.com/user-attachments/assets/181cd5fb-987b-4d14-aed9-a1022d856ada
 
 A lightweight 2D pixel-art companion that walks, naps, and plays along the bottom edge of your screen while you work.
 
