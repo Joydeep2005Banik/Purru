@@ -1,4 +1,5 @@
 use crate::assets::{embedded_tray_icon_argb32, CoatInfo};
+use crate::command::TrayCommand;
 use purru_platform::WakeupSignal;
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
@@ -7,14 +8,6 @@ use zbus::blocking::connection;
 use zbus::interface;
 use zbus::object_server::SignalEmitter;
 use zbus::zvariant::{OwnedObjectPath, OwnedValue, Value};
-
-#[derive(Debug, Clone)]
-pub enum TrayCommand {
-    ToggleSleep,
-    SetScale(f32),
-    SwitchPet(String),
-    Quit,
-}
 
 #[derive(Clone)]
 struct SharedTrayState {
